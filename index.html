@@ -4,298 +4,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عالم المعرفة | Knowledge World - مصدرك الموثوق للمعلومات الدقيقة</title>
-    <meta name="description" content="عالم المعرفة - منصة معرفية شاملة باللغتين العربية والإنجليزية في التاريخ، الطب، التكنولوجيا، الجغرافيا، الثقافة، والعلوم.">
-    <meta property="og:title" content="عالم المعرفة - Knowledge World">
-    <meta property="og:description" content="مصدرك الموثوق للمعلومات الدقيقة في مختلف مجالات المعرفة.">
+    <meta name="description" content="عالم المعرفة - منصة معرفية شاملة باللغتين العربية والإنجليزية مع بحث ذكي حسب القسم.">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
-            transition: direction 0.2s ease;
         }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            color: white;
-            margin-bottom: 35px;
-            animation: slideDown 0.6s ease-out;
-        }
-
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 28px; }
         .header-title {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 10px;
-            font-size: 2.5em;
-            font-weight: bold;
+            display: flex; align-items: center; justify-content: center;
+            gap: 12px; margin-bottom: 8px; font-size: 2.3em; font-weight: bold;
         }
+        .globe-icon { display: inline-block; animation: rotate 20s linear infinite; }
+        .header-subtitle { font-size: 1.1em; opacity: 0.95; }
 
-        .globe-icon {
-            font-size: 1.2em;
-            display: inline-block;
-            animation: rotate 20s linear infinite;
-        }
-
-        .header-subtitle {
-            font-size: 1.15em;
-            opacity: 0.95;
-            font-weight: 300;
-        }
-
-        .language-toggle {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin: 20px 0;
-        }
-
+        .language-toggle { display: flex; gap: 10px; justify-content: center; margin: 18px 0; }
         .lang-btn {
-            padding: 10px 24px;
-            border: 2px solid white;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1em;
-            transition: all 0.3s ease;
-            font-weight: 600;
+            padding: 9px 22px; border: 2px solid white; background: rgba(255,255,255,0.2);
+            color: white; border-radius: 25px; cursor: pointer; font-size: 1em; font-weight: 600;
         }
+        .lang-btn.active { background: white; color: #667eea; }
 
-        .lang-btn.active {
-            background: white;
-            color: #667eea;
+        .filter-bar {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px;
         }
-
-        .lang-btn:hover {
-            background: rgba(255, 255, 255, 0.35);
+        .filter-chip {
+            padding: 8px 16px; border-radius: 20px; border: none; cursor: pointer;
+            background: rgba(255,255,255,0.22); color: white; font-weight: 600; font-size: 0.95em;
+            transition: 0.2s;
         }
+        .filter-chip.active { background: white; color: #667eea; }
 
-        .search-container {
-            margin: 30px 0;
-            display: flex;
-            gap: 10px;
-        }
-
+        .search-container { margin: 16px 0 28px; display: flex; gap: 10px; }
         .search-box {
-            flex: 1;
-            padding: 15px 22px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1em;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            transition: all 0.3s ease;
+            flex: 1; padding: 15px 22px; border: none; border-radius: 50px;
+            font-size: 1em; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
-
-        .search-box:focus {
-            outline: none;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            transform: translateY(-2px);
-        }
-
+        .search-box:focus { outline: none; }
         .search-btn {
-            padding: 15px 30px;
-            background: white;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1.1em;
-            color: #667eea;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .search-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 15px 28px; background: white; border: none; border-radius: 50px;
+            cursor: pointer; font-weight: bold; font-size: 1.1em; color: #667eea;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
         }
 
         .categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px; margin-bottom: 35px;
         }
-
         .category-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            animation: fadeInUp 0.5s ease-out;
+            background: white; border-radius: 15px; overflow: hidden; cursor: pointer;
+            transition: 0.25s; box-shadow: 0 5px 20px rgba(0,0,0,0.12);
         }
-
-        .category-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-        }
-
+        .category-card:hover { transform: translateY(-6px); }
         .category-icon {
-            font-size: 3em;
-            padding: 22px;
-            text-align: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            font-size: 2.8em; padding: 20px; text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;
         }
+        .category-content { padding: 20px; }
+        .category-title { font-size: 1.4em; color: #333; margin-bottom: 8px; font-weight: bold; }
+        .category-description { color: #666; line-height: 1.6; }
 
-        .category-content {
-            padding: 22px;
+        .panel {
+            display: none; background: white; border-radius: 15px; padding: 28px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); margin-bottom: 30px;
         }
-
-        .category-title {
-            font-size: 1.5em;
-            color: #333;
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-
-        .category-description {
-            color: #666;
-            font-size: 0.95em;
-            line-height: 1.6;
-        }
-
-        .content-section, .search-results {
-            display: none;
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            animation: fadeIn 0.4s ease-out;
-        }
-
-        .content-section.active, .search-results.active {
-            display: block;
-        }
-
-        .content-section h2, .search-results h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            font-size: 2em;
-        }
-
-        .content-section h3 {
-            color: #667eea;
-            margin: 22px 0 12px;
-        }
-
-        .content-section p {
-            color: #444;
-            line-height: 1.8;
-            margin-bottom: 15px;
-            font-size: 1.05em;
-        }
-
-        .content-section ul {
-            list-style: none;
-            padding-inline-start: 10px;
-        }
-
-        .content-section li {
-            color: #444;
-            margin: 12px 0;
-            padding-inline-start: 15px;
-            border-inline-start: 3px solid #667eea;
-            line-height: 1.6;
+        .panel.active { display: block; }
+        .panel h2 { color: #667eea; margin-bottom: 14px; font-size: 1.8em; }
+        .panel p { color: #444; line-height: 1.8; margin-bottom: 14px; }
+        .panel ul { list-style: none; padding-inline-start: 8px; }
+        .panel li {
+            color: #444; margin: 10px 0; padding-inline-start: 14px;
+            border-inline-start: 3px solid #667eea; line-height: 1.6;
         }
 
         .back-btn {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 25px;
-            cursor: pointer;
-            font-size: 1em;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .back-btn:hover {
-            background: #764ba2;
+            background: #667eea; color: white; border: none; padding: 10px 22px;
+            border-radius: 25px; cursor: pointer; font-size: 0.98em; margin-bottom: 18px;
         }
 
         .result-item {
-            padding: 16px;
-            margin: 12px 0;
-            background: #f5f6ff;
-            border-radius: 10px;
-            border-inline-start: 4px solid #667eea;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            padding: 16px; margin: 12px 0; background: #f5f6ff; border-radius: 12px;
+            border-inline-start: 4px solid #667eea; cursor: pointer; transition: 0.2s;
+        }
+        .result-item:hover { background: #e8eaff; }
+        .result-meta { font-size: 0.85em; color: #764ba2; font-weight: 700; margin-bottom: 4px; }
+        .result-title { font-weight: bold; color: #333; font-size: 1.15em; margin-bottom: 6px; }
+        .result-text { color: #555; line-height: 1.6; font-size: 0.96em; }
+        .badge-source {
+            display: inline-block; margin-top: 8px; font-size: 0.82em;
+            background: #e1e5ff; color: #4b5bd6; padding: 3px 10px; border-radius: 12px;
         }
 
-        .result-item:hover {
-            background: #e8eaff;
+        .article-thumb {
+            max-width: 100%; max-height: 320px; border-radius: 12px;
+            display: block; margin: 14px 0; object-fit: cover;
+        }
+        .ext-link {
+            display: inline-block; margin-top: 12px; color: #667eea; font-weight: bold; text-decoration: none;
         }
 
-        .result-title {
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 6px;
-            font-size: 1.1em;
-        }
+        .status-msg { text-align: center; color: #666; padding: 28px; font-size: 1.1em; }
+        footer { text-align: center; color: white; padding: 20px; opacity: 0.95; }
 
-        .result-text {
-            color: #555;
-            font-size: 0.95em;
-        }
-
-        .no-results {
-            text-align: center;
-            color: #888;
-            padding: 40px;
-            font-size: 1.2em;
-        }
-
-        footer {
-            text-align: center;
-            color: white;
-            padding: 25px;
-            margin-top: 40px;
-            opacity: 0.95;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-25px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(25px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @media (max-width: 768px) {
-            .header-title { font-size: 1.9em; }
-            .categories { grid-template-columns: 1fr; }
             .search-container { flex-direction: column; }
+            .header-title { font-size: 1.9em; }
         }
     </style>
 </head>
@@ -314,366 +132,353 @@
             <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">English</button>
         </div>
 
+        <div class="filter-bar" id="filterBar"></div>
+
         <div class="search-container">
-            <input type="text" id="searchInput" class="search-box" placeholder="ابحث في المواضيع والمقالات..." oninput="searchContent()">
-            <button class="search-btn" onclick="searchContent()">🔍</button>
+            <input type="text" id="searchInput" class="search-box"
+                   placeholder="اكتب أي كلمة للبحث (مثلاً: القلب، الأهرامات، الذكاء الاصطناعي)..."
+                   onkeydown="if(event.key==='Enter') runSearch()">
+            <button class="search-btn" onclick="runSearch()">🔍</button>
         </div>
 
         <div class="categories" id="categoriesContainer"></div>
 
-        <div class="content-section" id="articleView">
-            <button class="back-btn" id="backBtnArticle" onclick="backToCategories()">→ العودة</button>
-            <div id="articleContent"></div>
+        <div class="panel" id="resultsPanel">
+            <button class="back-btn" id="backResultsBtn" onclick="goHome()">→ العودة للأقسام</button>
+            <h2 id="resultsTitle">نتائج البحث</h2>
+            <div id="resultsList"></div>
         </div>
 
-        <div class="search-results" id="searchResults">
-            <button class="back-btn" id="backBtnSearch" onclick="backToCategories()">→ العودة</button>
-            <h2 id="searchResultsTitle">نتائج البحث</h2>
-            <div id="resultsContainer"></div>
+        <div class="panel" id="articlePanel">
+            <button class="back-btn" id="backArticleBtn" onclick="goHome()">→ العودة للأقسام</button>
+            <div id="articleBody"></div>
         </div>
 
         <footer>
-            <p id="footerRights">&copy; 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة</p>
+            <p id="footerText">&copy; 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة</p>
         </footer>
     </div>
 
     <script>
         let currentLang = 'ar';
-        let activeCategoryId = null;
+        let selectedCategory = 'all'; // 'all' أو معرف القسم
+        let searchTimer = null;
 
-        const uiText = {
+        const ui = {
             ar: {
                 title: 'عالم المعرفة',
                 subtitle: 'مصدرك الموثوق للمعلومات الدقيقة',
-                searchPlaceholder: 'ابحث في المواضيع والمقالات (مثلاً: الأهرامات، الذكاء الاصطناعي، الفيزياء)...',
+                all: 'كل الأقسام',
+                placeholder: 'ابحث عن أي شيء داخل القسم المختار (مثلاً: القلب، الفراعنة، المجرات)...',
                 back: '→ العودة للأقسام',
-                searchResultsTitle: 'نتائج البحث',
-                noResults: 'لم يتم العثور على نتائج مطابقة لبحثك.',
+                resultsTitle: 'نتائج البحث',
+                searching: 'جاري البحث في الموسوعة وداخل الأقسام...',
+                noResults: 'لم يتم العثور على نتائج. جرّب كلمة أخرى أو اختر "كل الأقسام".',
+                localBadge: 'من أقسام الموقع',
+                wikiBadge: 'ويكيبيديا (بحث مباشر)',
+                openWiki: 'قراءة المقال الكامل على ويكيبيديا ↗',
                 footer: '© 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة'
             },
             en: {
                 title: 'Knowledge World',
                 subtitle: 'Your Trusted Source for Accurate Information',
-                searchPlaceholder: 'Search topics and articles (e.g., Pyramids, AI, Physics)...',
+                all: 'All Categories',
+                placeholder: 'Search anything inside the selected category (e.g., Heart, Pyramids, Galaxies)...',
                 back: '← Back to Categories',
-                searchResultsTitle: 'Search Results',
-                noResults: 'No matching results found.',
+                resultsTitle: 'Search Results',
+                searching: 'Searching across categories and live encyclopedia...',
+                noResults: 'No results found. Try another keyword or select "All Categories".',
+                localBadge: 'Site Category',
+                wikiBadge: 'Wikipedia (Live Search)',
+                openWiki: 'Read full article on Wikipedia ↗',
                 footer: '© 2026 Knowledge World | All Rights Reserved'
             }
         };
 
-        const knowledgeData = [
+        const categories = [
             {
-                id: 'history',
-                icon: '📚',
-                ar: {
-                    title: 'التاريخ',
-                    shortDesc: 'اكتشف الأحداث التاريخية المهمة والحضارات القديمة',
-                    intro: 'التاريخ هو علم دراسة الأحداث الماضية والحضارات القديمة. يساعدنا على فهم كيفية تطور البشرية عبر الزمن.',
-                    subTitle: 'الحضارات القديمة:',
-                    items: [
-                        { name: 'الحضارة المصرية القديمة', desc: 'من أعظم الحضارات، اشتهرت ببناء الأهرامات والفنون العريقة.' },
-                        { name: 'الحضارة الرومانية', desc: 'طورت القانون والهندسة المعمارية والإدارة الحكومية.' },
-                        { name: 'الحضارة الإسلامية', desc: 'ساهمت بشكل كبير في العلوم والرياضيات والفلسفة.' },
-                        { name: 'الحضارة اليونانية', desc: 'مهد الفلسفة والديمقراطية والعلوم.' }
+                id: 'history', icon: '📚',
+                ar: { title: 'التاريخ', desc: 'الأحداث التاريخية والحضارات القديمة', hint: 'تاريخ حضارة' },
+                en: { title: 'History', desc: 'Historical events and ancient civilizations', hint: 'history civilization' },
+                items: {
+                    ar: [
+                        { name: 'الحضارة المصرية القديمة', desc: 'اشتهرت بالأهرامات والكتابة الهيروغليفية.' },
+                        { name: 'الحضارة الإسلامية', desc: 'أسهمت في الطب والرياضيات والفلك.' }
                     ],
-                    conclusion: 'دراسة التاريخ تعطينا دروساً قيمة عن الأخطاء والإنجازات البشرية.'
-                },
-                en: {
-                    title: 'History',
-                    shortDesc: 'Discover major historical events and ancient civilizations',
-                    intro: 'History is the study of past events and ancient civilizations. It helps us understand how humanity evolved over time.',
-                    subTitle: 'Ancient Civilizations:',
-                    items: [
-                        { name: 'Ancient Egyptian Civilization', desc: 'One of the greatest civilizations, famous for building the pyramids and rich arts.' },
-                        { name: 'Roman Civilization', desc: 'Advanced law, architecture, and public administration.' },
-                        { name: 'Islamic Civilization', desc: 'Made major contributions to science, mathematics, and philosophy.' },
-                        { name: 'Greek Civilization', desc: 'The cradle of philosophy, democracy, and classical sciences.' }
-                    ],
-                    conclusion: 'Studying history offers valuable lessons from human achievements and mistakes.'
+                    en: [
+                        { name: 'Ancient Egypt', desc: 'Famous for pyramids and hieroglyphics.' },
+                        { name: 'Islamic Civilization', desc: 'Contributed to medicine, math, and astronomy.' }
+                    ]
                 }
             },
             {
-                id: 'medicine',
-                icon: '⚕️',
-                ar: {
-                    title: 'الطب',
-                    shortDesc: 'معلومات طبية موثوقة وحديثة عن الصحة والأمراض',
-                    intro: 'الطب هو فن وعلم الشفاء والعناية بصحة الإنسان. يتطور باستمرار مع التقدم العلمي والتكنولوجي.',
-                    subTitle: 'فروع الطب:',
-                    items: [
-                        { name: 'الجراحة', desc: 'التعامل مع العمليات الجراحية والإصابات.' },
-                        { name: 'الطب الباطني', desc: 'تشخيص ومعالجة الأمراض الداخلية والمزمنة.' },
-                        { name: 'طب الأطفال', desc: 'رعاية صحة الأطفال والرضع ونموهم.' },
-                        { name: 'طب الأسنان', desc: 'العناية بصحة الأسنان والفم واللثة.' },
-                        { name: 'الطب النفسي', desc: 'معالجة الاضطرابات النفسية والعقلية.' }
+                id: 'medicine', icon: '⚕️',
+                ar: { title: 'الطب', desc: 'الصحة والأمراض وأعضاء الجسم', hint: 'طب صحة' },
+                en: { title: 'Medicine', desc: 'Health, diseases, and human anatomy', hint: 'medicine anatomy' },
+                items: {
+                    ar: [
+                        { name: 'القلب', desc: 'عضلة عضلية تضخ الدم عبر الأوعية الدموية إلى جميع أنحاء الجسم.' },
+                        { name: 'الطب الباطني', desc: 'تشخيص وعلاج الأمراض الداخلية والمزمنة.' }
                     ],
-                    conclusion: 'الطب الحديث يعتمد على البحث العلمي والتجارب السريرية لتطوير علاجات فعالة وآمنة.'
-                },
-                en: {
-                    title: 'Medicine',
-                    shortDesc: 'Reliable and up-to-date medical information on health and diseases',
-                    intro: 'Medicine is the science and practice of caring for patients and maintaining human health.',
-                    subTitle: 'Branches of Medicine:',
-                    items: [
-                        { name: 'Surgery', desc: 'Operative procedures to treat injuries and diseases.' },
-                        { name: 'Internal Medicine', desc: 'Diagnosis and treatment of internal and chronic diseases.' },
-                        { name: 'Pediatrics', desc: 'Medical care for infants, children, and adolescents.' },
-                        { name: 'Dentistry', desc: 'Care and treatment of teeth and oral health.' },
-                        { name: 'Psychiatry', desc: 'Diagnosis and treatment of mental health disorders.' }
-                    ],
-                    conclusion: 'Modern medicine relies on scientific research and clinical trials to develop safe, effective treatments.'
+                    en: [
+                        { name: 'Heart', desc: 'A muscular organ that pumps blood throughout the circulatory system.' },
+                        { name: 'Internal Medicine', desc: 'Diagnosis and treatment of internal diseases.' }
+                    ]
                 }
             },
             {
-                id: 'technology',
-                icon: '💻',
-                ar: {
-                    title: 'التكنولوجيا',
-                    shortDesc: 'آخر التطورات التكنولوجية والابتكارات الرقمية',
-                    intro: 'التكنولوجيا هي تطبيق العلم والمعرفة لحل المشاكل وتحسين حياتنا اليومية.',
-                    subTitle: 'مجالات التكنولوجيا الحديثة:',
-                    items: [
-                        { name: 'الذكاء الاصطناعي', desc: 'محاكاة قدرات التفكير والتعلم البشري في الأنظمة البرمجية.' },
-                        { name: 'الإنترنت والويب', desc: 'تقنيات الاتصال وتبادل المعلومات العالمية.' },
-                        { name: 'الهواتف الذكية', desc: 'أجهزة محمولة قوية متعددة الوظائف.' },
-                        { name: 'الحوسبة السحابية', desc: 'تخزين ومعالجة البيانات عبر خوادم الإنترنت.' },
-                        { name: 'الروبوتات', desc: 'آلات ذكية تؤدي مهام صناعية وطبية معقدة.' }
+                id: 'technology', icon: '💻',
+                ar: { title: 'التكنولوجيا', desc: 'الذكاء الاصطناعي والبرمجة والأنظمة', hint: 'تكنولوجيا حاسوب' },
+                en: { title: 'Technology', desc: 'AI, computing, and modern systems', hint: 'technology computing' },
+                items: {
+                    ar: [
+                        { name: 'الذكاء الاصطناعي', desc: 'أنظمة قادرة على التعلم والتحليل واتخاذ القرار.' },
+                        { name: 'الحوسبة السحابية', desc: 'تشغيل الخوادم والتطبيقات عبر الإنترنت.' }
                     ],
-                    conclusion: 'التكنولوجيا تغير طريقة عملنا وتواصلنا وتعليمنا بشكل جذري.'
-                },
-                en: {
-                    title: 'Technology',
-                    shortDesc: 'Latest technological breakthroughs and digital innovations',
-                    intro: 'Technology is the application of scientific knowledge to solve problems and improve daily life.',
-                    subTitle: 'Modern Tech Fields:',
-                    items: [
-                        { name: 'Artificial Intelligence', desc: 'Simulating human learning and reasoning in software systems.' },
-                        { name: 'Internet & Web', desc: 'Global communication and information sharing networks.' },
-                        { name: 'Smartphones', desc: 'Powerful, multifunctional mobile computing devices.' },
-                        { name: 'Cloud Computing', desc: 'Storing and processing data over internet servers.' },
-                        { name: 'Robotics', desc: 'Intelligent machines performing complex industrial and medical tasks.' }
-                    ],
-                    conclusion: 'Technology is fundamentally transforming how we work, communicate, and learn.'
+                    en: [
+                        { name: 'Artificial Intelligence', desc: 'Systems capable of learning and reasoning.' },
+                        { name: 'Cloud Computing', desc: 'On-demand computing resources over the internet.' }
+                    ]
                 }
             },
             {
-                id: 'geography',
-                icon: '🗺️',
-                ar: {
-                    title: 'الجغرافيا',
-                    shortDesc: 'معلومات جغرافية عن الدول والمناطق والمناخ',
-                    intro: 'الجغرافيا هي دراسة الأرض والمناطق الجغرافية والعلاقات بين السكان والبيئة.',
-                    subTitle: 'أنواع الجغرافيا:',
-                    items: [
-                        { name: 'الجغرافيا الطبيعية', desc: 'دراسة المناخ والجبال والأنهار والبحار.' },
-                        { name: 'الجغرافيا البشرية', desc: 'دراسة السكان والثقافات وتوزع النشاط الاقتصادي.' },
-                        { name: 'الجغرافيا السياسية', desc: 'دراسة الحدود والدول والعلاقات الدولية.' },
-                        { name: 'جغرافيا المدن', desc: 'دراسة التطور العمراني والمناطق الحضرية.' }
+                id: 'geography', icon: '🗺️',
+                ar: { title: 'الجغرافيا', desc: 'الدول والمناخ والتضاريس', hint: 'جغرافيا دولة' },
+                en: { title: 'Geography', desc: 'Countries, climate, and landforms', hint: 'geography country' },
+                items: {
+                    ar: [
+                        { name: 'الجغرافيا الطبيعية', desc: 'دراسة الجبال والبحار والمناخ.' },
+                        { name: 'الجغرافيا البشرية', desc: 'دراسة السكان والمدن والاقتصاد.' }
                     ],
-                    conclusion: 'فهم الجغرافيا يساعدنا على حماية بيئتنا وتطوير مجتمعاتنا بشكل مستدام.'
-                },
-                en: {
-                    title: 'Geography',
-                    shortDesc: 'Geographic facts about countries, regions, and climate',
-                    intro: 'Geography is the study of Earth, its regions, and the relationships between people and their environments.',
-                    subTitle: 'Branches of Geography:',
-                    items: [
-                        { name: 'Physical Geography', desc: 'Study of climate, mountains, rivers, and oceans.' },
-                        { name: 'Human Geography', desc: 'Study of populations, cultures, and economic activities.' },
-                        { name: 'Political Geography', desc: 'Study of borders, nations, and international relations.' },
-                        { name: 'Urban Geography', desc: 'Study of urban development and city planning.' }
-                    ],
-                    conclusion: 'Understanding geography helps protect our environment and build sustainable communities.'
+                    en: [
+                        { name: 'Physical Geography', desc: 'Study of mountains, seas, and climate.' },
+                        { name: 'Human Geography', desc: 'Study of populations, cities, and economies.' }
+                    ]
                 }
             },
             {
-                id: 'culture',
-                icon: '🎭',
-                ar: {
-                    title: 'الثقافة',
-                    shortDesc: 'الفنون والعادات والتراث الثقافي للشعوب',
-                    intro: 'الثقافة هي مجموع المعارف والفنون والعادات والقيم التي تميز مجتمعاً معيناً.',
-                    subTitle: 'عناصر الثقافة:',
-                    items: [
-                        { name: 'الفنون', desc: 'الموسيقى والرسم والنحت والعمارة.' },
-                        { name: 'الأدب', desc: 'الشعر والرواية والقصة والمسرح.' },
-                        { name: 'العادات والتقاليد', desc: 'الطقوس الاجتماعية والاحتفالات والمناسبات.' },
-                        { name: 'اللغة', desc: 'وسيلة التواصل وحفظ الهوية الثقافية.' },
-                        { name: 'المطبخ التقليدي', desc: 'الأطباق التراثية والمأكولات المحلية.' }
+                id: 'culture', icon: '🎭',
+                ar: { title: 'الثقافة', desc: 'الفنون والأدب والتراث', hint: 'ثقافة أدب' },
+                en: { title: 'Culture', desc: 'Arts, literature, and heritage', hint: 'culture literature' },
+                items: {
+                    ar: [
+                        { name: 'الأدب', desc: 'الشعر والرواية والمسرح.' },
+                        { name: 'العمارة', desc: 'فن تصميم وبناء المنشآت.' }
                     ],
-                    conclusion: 'الثقافة تعكس هوية الشعوب وتساهم في الحفاظ على التراث الإنساني.'
-                },
-                en: {
-                    title: 'Culture',
-                    shortDesc: 'Arts, traditions, and cultural heritage of societies',
-                    intro: 'Culture encompasses the knowledge, arts, customs, and values that define a society.',
-                    subTitle: 'Elements of Culture:',
-                    items: [
-                        { name: 'Arts', desc: 'Music, painting, sculpture, and architecture.' },
-                        { name: 'Literature', desc: 'Poetry, novels, storytelling, and theater.' },
-                        { name: 'Customs & Traditions', desc: 'Social rituals, celebrations, and heritage.' },
-                        { name: 'Language', desc: 'The core medium of communication and cultural identity.' },
-                        { name: 'Cuisine', desc: 'Traditional dishes and local culinary heritage.' }
-                    ],
-                    conclusion: 'Culture reflects the identity of peoples and preserves human heritage.'
+                    en: [
+                        { name: 'Literature', desc: 'Poetry, novels, and drama.' },
+                        { name: 'Architecture', desc: 'The art and science of designing buildings.' }
+                    ]
                 }
             },
             {
-                id: 'science',
-                icon: '🔬',
-                ar: {
-                    title: 'العلوم',
-                    shortDesc: 'المعلومات العلمية والاكتشافات الحديثة',
-                    intro: 'العلم هو المعرفة المنظمة المكتسبة من خلال الملاحظة والتجريب والتحليل.',
-                    subTitle: 'فروع العلوم:',
-                    items: [
-                        { name: 'الفيزياء', desc: 'دراسة المادة والطاقة والحركة والقوى.' },
-                        { name: 'الكيمياء', desc: 'دراسة المواد وتفاعلاتها وخصائصها.' },
-                        { name: 'الأحياء', desc: 'دراسة الكائنات الحية والعمليات الحيوية.' },
-                        { name: 'الجيولوجيا', desc: 'دراسة الأرض والصخور والمعادن.' },
-                        { name: 'الفلك', desc: 'دراسة الكواكب والنجوم والكون.' }
+                id: 'science', icon: '🔬',
+                ar: { title: 'العلوم', desc: 'الفيزياء والكيمياء والأحياء والفلك', hint: 'علم فيزياء' },
+                en: { title: 'Science', desc: 'Physics, chemistry, biology, and astronomy', hint: 'science physics' },
+                items: {
+                    ar: [
+                        { name: 'الفيزياء', desc: 'دراسة المادة والطاقة والقوى.' },
+                        { name: 'الفلك', desc: 'دراسة النجوم والمجرات والكواكب.' }
                     ],
-                    conclusion: 'العلم يساعدنا على فهم الكون وحل مشاكل الإنسانية وتحسين جودة الحياة.'
-                },
-                en: {
-                    title: 'Science',
-                    shortDesc: 'Scientific knowledge and modern discoveries',
-                    intro: 'Science is systematic knowledge acquired through observation, experimentation, and analysis.',
-                    subTitle: 'Branches of Science:',
-                    items: [
-                        { name: 'Physics', desc: 'Study of matter, energy, motion, and forces.' },
-                        { name: 'Chemistry', desc: 'Study of substances, their properties, and reactions.' },
-                        { name: 'Biology', desc: 'Study of living organisms and vital processes.' },
-                        { name: 'Geology', desc: 'Study of Earth, rocks, and minerals.' },
-                        { name: 'Astronomy', desc: 'Study of planets, stars, and the universe.' }
-                    ],
-                    conclusion: 'Science helps us understand the universe and improve quality of life.'
+                    en: [
+                        { name: 'Physics', desc: 'Study of matter, energy, and forces.' },
+                        { name: 'Astronomy', desc: 'Study of stars, galaxies, and planets.' }
+                    ]
                 }
             }
         ];
 
-        function renderCategories() {
-            const container = document.getElementById('categoriesContainer');
-            container.innerHTML = knowledgeData.map(cat => {
-                const data = cat[currentLang];
-                return `
-                    <div class="category-card" onclick="showCategory('${cat.id}')">
-                        <div class="category-icon">${cat.icon}</div>
-                        <div class="category-content">
-                            <div class="category-title">${data.title}</div>
-                            <div class="category-description">${data.shortDesc}</div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        function renderFilters() {
+            const bar = document.getElementById('filterBar');
+            const chips = [
+                `<button class="filter-chip ${selectedCategory === 'all' ? 'active' : ''}" onclick="selectCategoryFilter('all')">${ui[currentLang].all}</button>`,
+                ...categories.map(c =>
+                    `<button class="filter-chip ${selectedCategory === c.id ? 'active' : ''}" onclick="selectCategoryFilter('${c.id}')">${c.icon} ${c[currentLang].title}</button>`
+                )
+            ];
+            bar.innerHTML = chips.join('');
         }
 
-        function showCategory(categoryId) {
-            activeCategoryId = categoryId;
-            const cat = knowledgeData.find(c => c.id === categoryId);
+        function selectCategoryFilter(catId) {
+            selectedCategory = catId;
+            renderFilters();
+            const q = document.getElementById('searchInput').value.trim();
+            if (q) {
+                runSearch();
+            } else if (catId !== 'all') {
+                openLocalCategory(catId);
+            } else {
+                goHome();
+            }
+        }
+
+        function renderCategoriesGrid() {
+            const grid = document.getElementById('categoriesContainer');
+            const list = selectedCategory === 'all'
+                ? categories
+                : categories.filter(c => c.id === selectedCategory);
+
+            grid.innerHTML = list.map(c => `
+                <div class="category-card" onclick="openLocalCategory('${c.id}')">
+                    <div class="category-icon">${c.icon}</div>
+                    <div class="category-content">
+                        <div class="category-title">${c[currentLang].title}</div>
+                        <div class="category-description">${c[currentLang].desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openLocalCategory(catId) {
+            selectedCategory = catId;
+            renderFilters();
+            const cat = categories.find(c => c.id === catId);
             if (!cat) return;
 
-            const data = cat[currentLang];
+            hidePanels();
             document.getElementById('categoriesContainer').style.display = 'none';
-            document.getElementById('searchResults').classList.remove('active');
-
-            const itemsHtml = data.items.map(item =>
-                `<li><strong>${item.name}:</strong> ${item.desc}</li>`
-            ).join('');
-
-            document.getElementById('articleContent').innerHTML = `
-                <h2>${cat.icon} ${data.title}</h2>
-                <p>${data.intro}</p>
-                <h3>${data.subTitle}</h3>
-                <ul>${itemsHtml}</ul>
-                <p style="margin-top: 20px;">${data.conclusion}</p>
+            const items = cat.items[currentLang].map(i => `<li><strong>${i.name}:</strong> ${i.desc}</li>`).join('');
+            document.getElementById('articleBody').innerHTML = `
+                <h2>${cat.icon} ${cat[currentLang].title}</h2>
+                <p>${cat[currentLang].desc}</p>
+                <ul>${items}</ul>
             `;
-
-            document.getElementById('articleView').classList.add('active');
+            document.getElementById('articlePanel').classList.add('active');
         }
 
-        function backToCategories() {
-            activeCategoryId = null;
+        function hidePanels() {
+            document.getElementById('resultsPanel').classList.remove('active');
+            document.getElementById('articlePanel').classList.remove('active');
+        }
+
+        function goHome() {
+            hidePanels();
             document.getElementById('categoriesContainer').style.display = 'grid';
-            document.getElementById('articleView').classList.remove('active');
-            document.getElementById('searchResults').classList.remove('active');
-            document.getElementById('searchInput').value = '';
+            renderCategoriesGrid();
         }
 
-        function searchContent() {
-            const query = document.getElementById('searchInput').value.trim().toLowerCase();
-            if (!query) {
-                backToCategories();
+        async function runSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) { goHome(); return; }
+
+            hidePanels();
+            document.getElementById('categoriesContainer').style.display = 'none';
+            const panel = document.getElementById('resultsPanel');
+            const list = document.getElementById('resultsList');
+            panel.classList.add('active');
+            list.innerHTML = `<div class="status-msg">${ui[currentLang].searching}</div>`;
+
+            // 1) البحث المحلي ضمن القسم المختار
+            const localMatches = [];
+            const scope = selectedCategory === 'all'
+                ? categories
+                : categories.filter(c => c.id === selectedCategory);
+
+            scope.forEach(cat => {
+                cat.items[currentLang].forEach(item => {
+                    if (`${item.name} ${item.desc}`.toLowerCase().includes(query.toLowerCase())) {
+                        localMatches.push({
+                            source: 'local',
+                            catTitle: cat[currentLang].title,
+                            title: item.name,
+                            snippet: item.desc
+                        });
+                    }
+                });
+            });
+
+            // 2) البحث الحي في ويكيبيديا مع سياق القسم المختار
+            const catObj = categories.find(c => c.id === selectedCategory);
+            const wikiQuery = catObj ? `${query} ${catObj[currentLang].hint}` : query;
+            const wikiMatches = await searchWikipedia(wikiQuery, currentLang);
+
+            const all = [...localMatches, ...wikiMatches];
+            if (!all.length) {
+                list.innerHTML = `<div class="status-msg">${ui[currentLang].noResults}</div>`;
                 return;
             }
 
+            list.innerHTML = all.map((r, idx) => `
+                <div class="result-item" onclick='openResult(${JSON.stringify(r).replace(/'/g, "&#39;")})'>
+                    <div class="result-meta">${r.catTitle || ''}</div>
+                    <div class="result-title">${r.title}</div>
+                    <div class="result-text">${r.snippet}</div>
+                    <span class="badge-source">${r.source === 'local' ? ui[currentLang].localBadge : ui[currentLang].wikiBadge}</span>
+                </div>
+            `).join('');
+        }
+
+        async function searchWikipedia(query, lang) {
+            try {
+                const url = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&origin=*&srlimit=6`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const items = (data?.query?.search || []);
+                return items.map(it => ({
+                    source: 'wiki',
+                    catTitle: selectedCategory === 'all' ? ui[lang].all : categories.find(c => c.id === selectedCategory)?.[lang]?.title,
+                    title: it.title,
+                    snippet: it.snippet.replace(/<[^>]+>/g, '')
+                }));
+            } catch {
+                return [];
+            }
+        }
+
+        async function openResult(item) {
+            hidePanels();
             document.getElementById('categoriesContainer').style.display = 'none';
-            document.getElementById('articleView').classList.remove('active');
+            const body = document.getElementById('articleBody');
+            document.getElementById('articlePanel').classList.add('active');
 
-            const results = [];
-            knowledgeData.forEach(cat => {
-                const data = cat[currentLang];
-                const fullText = [
-                    data.title,
-                    data.shortDesc,
-                    data.intro,
-                    ...data.items.map(i => `${i.name} ${i.desc}`)
-                ].join(' ').toLowerCase();
-
-                if (fullText.includes(query)) {
-                    results.push({
-                        id: cat.id,
-                        icon: cat.icon,
-                        title: data.title,
-                        text: data.shortDesc
-                    });
-                }
-            });
-
-            const resultsContainer = document.getElementById('resultsContainer');
-            if (results.length > 0) {
-                resultsContainer.innerHTML = results.map(r => `
-                    <div class="result-item" onclick="showCategory('${r.id}')">
-                        <div class="result-title">${r.icon} ${r.title}</div>
-                        <div class="result-text">${r.text}</div>
-                    </div>
-                `).join('');
-            } else {
-                resultsContainer.innerHTML = `<div class="no-results">${uiText[currentLang].noResults}</div>`;
+            if (item.source === 'local') {
+                body.innerHTML = `<h2>${item.title}</h2><p>${item.snippet}</p>`;
+                return;
             }
 
-            document.getElementById('searchResults').classList.add('active');
+            body.innerHTML = `<div class="status-msg">${ui[currentLang].searching}</div>`;
+            try {
+                const res = await fetch(`https://${currentLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.title)}`);
+                const sum = await res.json();
+                const imgHtml = sum.thumbnail?.source ? `<img class="article-thumb" src="${sum.thumbnail.source}" alt="${sum.title}">` : '';
+                const urlHtml = sum.content_urls?.desktop?.page
+                    ? `<a class="ext-link" href="${sum.content_urls.desktop.page}" target="_blank" rel="noopener">${ui[currentLang].openWiki}</a>`
+                    : '';
+                body.innerHTML = `
+                    <h2>${sum.title || item.title}</h2>
+                    ${imgHtml}
+                    <p>${sum.extract || item.snippet}</p>
+                    ${urlHtml}
+                `;
+            } catch {
+                body.innerHTML = `<h2>${item.title}</h2><p>${item.snippet}</p>`;
+            }
         }
 
         function setLanguage(lang) {
             currentLang = lang;
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
             document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
             document.getElementById('btn-en').classList.toggle('active', lang === 'en');
 
-            const t = uiText[lang];
+            const t = ui[lang];
             document.getElementById('siteTitle').textContent = t.title;
             document.getElementById('siteSubtitle').textContent = t.subtitle;
-            document.getElementById('searchInput').placeholder = t.searchPlaceholder;
-            document.getElementById('backBtnArticle').textContent = t.back;
-            document.getElementById('backBtnSearch').textContent = t.back;
-            document.getElementById('searchResultsTitle').textContent = t.searchResultsTitle;
-            document.getElementById('footerRights').textContent = t.footer;
+            document.getElementById('searchInput').placeholder = t.placeholder;
+            document.getElementById('backResultsBtn').textContent = t.back;
+            document.getElementById('backArticleBtn').textContent = t.back;
+            document.getElementById('resultsTitle').textContent = t.resultsTitle;
+            document.getElementById('footerText').textContent = t.footer;
 
-            renderCategories();
-
-            if (activeCategoryId) {
-                showCategory(activeCategoryId);
-            } else if (document.getElementById('searchInput').value.trim()) {
-                searchContent();
-            }
+            renderFilters();
+            renderCategoriesGrid();
+            if (document.getElementById('searchInput').value.trim()) runSearch();
         }
 
-        // التشغيل الأولي
-        renderCategories();
+        // تشغيل أولي
+        renderFilters();
+        renderCategoriesGrid();
     </script>
 </body>
 </html>
