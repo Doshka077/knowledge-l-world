@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>عالم المعرفة | Knowledge World - مصدرك الموثوق للمعلومات الدقيقة</title>
-    <meta name="description" content="عالم المعرفة - منصة معرفية شاملة باللغتين العربية والإنجليزية مع بحث ذكي حسب القسم.">
+    <meta name="description" content="عالم المعرفة - منصة معرفية شاملة باللغتين العربية والإنجليزية في التاريخ، الطب، التكنولوجيا، الجغرافيا، الثقافة، والعلوم.">
+    <meta property="og:title" content="عالم المعرفة - Knowledge World">
+    <meta property="og:description" content="مصدرك الموثوق للمعلومات الدقيقة في مختلف مجالات المعرفة.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -14,7 +16,7 @@
             padding: 20px;
         }
         .container { max-width: 1200px; margin: 0 auto; }
-        header { text-align: center; color: white; margin-bottom: 28px; }
+        header { text-align: center; color: white; margin-bottom: 26px; }
         .header-title {
             display: flex; align-items: center; justify-content: center;
             gap: 12px; margin-bottom: 8px; font-size: 2.3em; font-weight: bold;
@@ -26,6 +28,7 @@
         .lang-btn {
             padding: 9px 22px; border: 2px solid white; background: rgba(255,255,255,0.2);
             color: white; border-radius: 25px; cursor: pointer; font-size: 1em; font-weight: 600;
+            transition: 0.2s;
         }
         .lang-btn.active { background: white; color: #667eea; }
 
@@ -74,6 +77,7 @@
         }
         .panel.active { display: block; }
         .panel h2 { color: #667eea; margin-bottom: 14px; font-size: 1.8em; }
+        .panel h3 { color: #764ba2; margin: 18px 0 8px; font-size: 1.2em; }
         .panel p { color: #444; line-height: 1.8; margin-bottom: 14px; }
         .panel ul { list-style: none; padding-inline-start: 8px; }
         .panel li {
@@ -107,8 +111,61 @@
             display: inline-block; margin-top: 12px; color: #667eea; font-weight: bold; text-decoration: none;
         }
 
+        /* Monetization & Crypto Support Section */
+        .monetization-box {
+            background: #fff; border-radius: 15px; padding: 24px; margin: 28px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .monetization-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
+        }
+        .m-card {
+            background: #f7f8ff; border-radius: 12px; padding: 18px;
+            border-inline-start: 4px solid #667eea; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .m-card.crypto { border-inline-start-color: #00b894; background: #f2fbf8; }
+        .m-card-label { font-size: 0.85em; font-weight: 700; color: #764ba2; margin-bottom: 6px; }
+        .m-card.crypto .m-card-label { color: #00896f; }
+        .m-card-title { font-size: 1.1em; font-weight: 700; color: #2d3436; margin-bottom: 8px; }
+        .m-card-desc { font-size: 0.92em; color: #555; line-height: 1.6; margin-bottom: 12px; }
+
+        .ad-slot {
+            min-height: 95px; border: 2px dashed #cfd5ff; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: #667eea; padding: 12px; text-align: center; font-size: 0.92em; background: #fff;
+        }
+
+        .wallet-box {
+            background: #fff; border: 1px solid #bfe8dc; border-radius: 10px;
+            padding: 10px 12px; margin-bottom: 10px;
+        }
+        .network-badge {
+            display: inline-block; background: #00b894; color: #fff; font-size: 0.78em;
+            font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
+        }
+        .wallet-address {
+            font-family: monospace; font-size: 0.84em; color: #222;
+            word-break: break-all; direction: ltr; text-align: left; display: block;
+        }
+        .action-btn {
+            display: inline-block; background: #667eea; color: #fff; border: none;
+            text-decoration: none; padding: 9px 18px; border-radius: 20px;
+            font-size: 0.92em; font-weight: 600; cursor: pointer; transition: 0.2s; text-align: center;
+        }
+        .action-btn:hover { opacity: 0.92; }
+        .action-btn.crypto-btn { background: #00b894; }
+
         .status-msg { text-align: center; color: #666; padding: 28px; font-size: 1.1em; }
-        footer { text-align: center; color: white; padding: 20px; opacity: 0.95; }
+
+        footer { text-align: center; color: white; padding: 22px 10px; opacity: 0.95; }
+        .footer-links {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 12px;
+        }
+        .footer-link-btn {
+            background: rgba(255,255,255,0.18); color: white; border: 1px solid rgba(255,255,255,0.4);
+            padding: 6px 14px; border-radius: 18px; cursor: pointer; font-size: 0.9em; transition: 0.2s;
+        }
+        .footer-link-btn:hover { background: white; color: #667eea; }
 
         @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @media (max-width: 768px) {
@@ -136,7 +193,7 @@
 
         <div class="search-container">
             <input type="text" id="searchInput" class="search-box"
-                   placeholder="اكتب أي كلمة للبحث (مثلاً: القلب، الأهرامات، الذكاء الاصطناعي)..."
+                   placeholder="ابحث عن أي شيء داخل القسم المختار (مثلاً: القلب، الفراعنة، المجرات)..."
                    onkeydown="if(event.key==='Enter') runSearch()">
             <button class="search-btn" onclick="runSearch()">🔍</button>
         </div>
@@ -154,15 +211,58 @@
             <div id="articleBody"></div>
         </div>
 
+        <!-- Monetization, Services & Crypto Support -->
+        <section class="monetization-box" id="monetizationBox">
+            <div class="monetization-grid">
+                <!-- 1. Ad Slot -->
+                <div class="m-card">
+                    <div>
+                        <div class="m-card-label" id="adLabel">مساحة إعلانية / شراكة</div>
+                        <div class="ad-slot" id="adSlot">
+                            مساحة مخصصة للرعاة والإعلانات — للتواصل والإعلان راسلنا
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Services CTA -->
+                <div class="m-card">
+                    <div>
+                        <div class="m-card-label" id="srvLabel">خدمات معرفية وأكاديمية</div>
+                        <div class="m-card-title" id="srvTitle">تحتاج بحثاً أو ملخصاً مخصصاً؟</div>
+                        <p class="m-card-desc" id="srvDesc">إعداد تقارير، ملخصات أكاديمية، ودراسات مبسطة باللغتين العربية والإنجليزية بدقة واحترافية.</p>
+                    </div>
+                    <a href="https://khamsat.com" target="_blank" rel="noopener" class="action-btn" id="srvBtn">اطلب الخدمة الآن</a>
+                </div>
+
+                <!-- 3. Crypto Support (USDT BEP20) -->
+                <div class="m-card crypto">
+                    <div>
+                        <div class="m-card-label" id="cryptoLabel">ادعم استمرار الموقع ❤️</div>
+                        <div class="m-card-title" id="cryptoTitle">التبرع عبر عملة USDT</div>
+                        <p class="m-card-desc" id="cryptoDesc">مساهمتك تساعدنا في تطوير المحتوى وإبقاء المنصة مجانية للجميع. يرجى الإرسال عبر شبكة <strong>BEP20</strong> حصراً:</p>
+                        <div class="wallet-box">
+                            <span class="network-badge">USDT • Network: BEP20 (BSC)</span>
+                            <code class="wallet-address" id="usdtAddress">0xe6f04fef08a831e0c712ee2e5f5c7ef7aa155a77</code>
+                        </div>
+                    </div>
+                    <button class="action-btn crypto-btn" id="copyWalletBtn" onclick="copyWallet()">📋 نسخ عنوان المحفظة</button>
+                </div>
+            </div>
+        </section>
+
         <footer>
+            <div class="footer-links">
+                <button class="footer-link-btn" id="linkAbout" onclick="openLegalPage('about')">من نحن</button>
+                <button class="footer-link-btn" id="linkPrivacy" onclick="openLegalPage('privacy')">سياسة الخصوصية</button>
+                <button class="footer-link-btn" id="linkDisclaimer" onclick="openLegalPage('disclaimer')">إخلاء المسؤولية</button>
+            </div>
             <p id="footerText">&copy; 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة</p>
         </footer>
     </div>
 
     <script>
-        let currentLang = 'ar';
-        let selectedCategory = 'all'; // 'all' أو معرف القسم
-        let searchTimer = null;
+        let currentLang = localStorage.getItem('kw_lang') || 'ar';
+        let selectedCategory = 'all';
 
         const ui = {
             ar: {
@@ -177,6 +277,20 @@
                 localBadge: 'من أقسام الموقع',
                 wikiBadge: 'ويكيبيديا (بحث مباشر)',
                 openWiki: 'قراءة المقال الكامل على ويكيبيديا ↗',
+                adLabel: 'مساحة إعلانية / شراكة',
+                adSlot: 'مساحة مخصصة للرعاة والإعلانات — للتواصل والإعلان راسلنا',
+                srvLabel: 'خدمات معرفية وأكاديمية',
+                srvTitle: 'تحتاج بحثاً أو ملخصاً مخصصاً؟',
+                srvDesc: 'إعداد تقارير، ملخصات أكاديمية، ودراسات مبسطة باللغتين العربية والإنجليزية بدقة واحترافية.',
+                srvBtn: 'اطلب الخدمة الآن',
+                cryptoLabel: 'ادعم استمرار الموقع ❤️',
+                cryptoTitle: 'التبرع عبر عملة USDT',
+                cryptoDesc: 'مساهمتك تساعدنا في تطوير المحتوى وإبقاء المنصة مجانية للجميع. يرجى الإرسال عبر شبكة <strong>BEP20</strong> حصراً:',
+                copyBtn: '📋 نسخ عنوان المحفظة',
+                copiedBtn: '✅ تم نسخ العنوان بنجاح!',
+                linkAbout: 'من نحن',
+                linkPrivacy: 'سياسة الخصوصية',
+                linkDisclaimer: 'إخلاء المسؤولية',
                 footer: '© 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة'
             },
             en: {
@@ -191,7 +305,92 @@
                 localBadge: 'Site Category',
                 wikiBadge: 'Wikipedia (Live Search)',
                 openWiki: 'Read full article on Wikipedia ↗',
+                adLabel: 'Advertising / Partnership Space',
+                adSlot: 'Reserved space for sponsors & ads — Contact us for partnerships',
+                srvLabel: 'Knowledge & Academic Services',
+                srvTitle: 'Need a Custom Research or Summary?',
+                srvDesc: 'Professional reports, academic summaries, and simplified studies in Arabic and English.',
+                srvBtn: 'Order Service Now',
+                cryptoLabel: 'Support Our Platform ❤️',
+                cryptoTitle: 'Donate via USDT',
+                cryptoDesc: 'Your contribution helps us expand content and keep the platform free. Please send via <strong>BEP20</strong> network only:',
+                copyBtn: '📋 Copy Wallet Address',
+                copiedBtn: '✅ Address Copied!',
+                linkAbout: 'About Us',
+                linkPrivacy: 'Privacy Policy',
+                linkDisclaimer: 'Disclaimer',
                 footer: '© 2026 Knowledge World | All Rights Reserved'
+            }
+        };
+
+        const legalPages = {
+            about: {
+                ar: {
+                    title: 'ℹ️ من نحن - عالم المعرفة',
+                    body: `
+                        <p><strong>عالم المعرفة (Knowledge World)</strong> هو مشروع معرفي رقمي يهدف إلى تسهيل الوصول إلى المعلومات الدقيقة والمبسطة باللغتين العربية والإنجليزية في مجالات التاريخ، الطب، التكنولوجيا، الجغرافيا، الثقافة، والعلوم.</p>
+                        <h3>رؤيتنا</h3>
+                        <p>بناء بوابة معرفية سريعة وخفيفة تجمع بين المحتوى المنظم والبحث الفوري، لتكون رفيقاً للطلاب والباحثين ومحبي الاطلاع.</p>
+                        <h3>التواصل والدعم</h3>
+                        <p>نرحب باقتراحاتكم، طلبات الأبحاث والملخصات، أو شراكات الرعاية والإعلان، كما يمكنكم دعم استمرار الموقع عبر محفظة USDT (شبكة BEP20) الموضحة أدناه.</p>
+                    `
+                },
+                en: {
+                    title: 'ℹ️ About Us - Knowledge World',
+                    body: `
+                        <p><strong>Knowledge World</strong> is a digital knowledge initiative dedicated to making accurate, accessible information available in both Arabic and English across History, Medicine, Technology, Geography, Culture, and Science.</p>
+                        <h3>Our Vision</h3>
+                        <p>To build a fast, lightweight knowledge portal combining structured topics with instant search for students, researchers, and curious minds.</p>
+                        <h3>Contact & Support</h3>
+                        <p>We welcome your feedback, custom research requests, and sponsorship inquiries. You can also support our growth via the USDT (BEP20) wallet listed below.</p>
+                    `
+                }
+            },
+            privacy: {
+                ar: {
+                    title: '🔒 سياسة الخصوصية',
+                    body: `
+                        <p>نحن في <strong>عالم المعرفة</strong> نحترم خصوصية زوارنا ونلتزم بحمايتها:</p>
+                        <ul>
+                            <li><strong>عدم جمع بيانات شخصية:</strong> لا يطلب الموقع إنشاء حساب أو إدخال بريد إلكتروني أو معلومات شخصية لتصفح المحتوى أو استخدام البحث.</li>
+                            <li><strong>التخزين المحلي:</strong> نستخدم ذاكرة المتصفح المحلية (LocalStorage) فقط لحفظ تفضيل اللغة المختارة (العربية أو الإنجليزية).</li>
+                            <li><strong>الخدمات الخارجية والإعلانات:</strong> عند البحث، يتم جلب النتائج الموسوعية عبر واجهة Wikipedia العامة. كما قد نستخدم مستقبلاً شبكات إعلانية خارجية تستخدم ملفات تعريف الارتباط (Cookies) لعرض إعلانات مناسبة وفق سياساتها الخاصة.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: '🔒 Privacy Policy',
+                    body: `
+                        <p>At <strong>Knowledge World</strong>, we respect and protect our visitors' privacy:</p>
+                        <ul>
+                            <li><strong>No Personal Data Collection:</strong> You do not need to create an account or submit personal details to browse or search the platform.</li>
+                            <li><strong>Local Storage:</strong> We only use browser LocalStorage to remember your preferred interface language (Arabic or English).</li>
+                            <li><strong>Third-Party Services & Ads:</strong> Live encyclopedia queries fetch public summaries from Wikipedia's API. Future advertising partners may use cookies to serve relevant ads under their respective privacy policies.</li>
+                        </ul>
+                    `
+                }
+            },
+            disclaimer: {
+                ar: {
+                    title: '⚠️ إخلاء المسؤولية',
+                    body: `
+                        <ul>
+                            <li><strong>الأغراض التعليمية فقط:</strong> جميع المعلومات الواردة في موقع عالم المعرفة، بما في ذلك قسم الطب والعلوم، مقدمة لأغراض التثقيف والاطلاع العام فقط.</li>
+                            <li><strong>إخلاء المسؤولية الطبية:</strong> المحتوى الطبي لا يُعد استشارة طبية أو تشخيصاً أو وصفة علاجية؛ استشر طبيباً مختصاً دائماً بشأن أي حالة صحية.</li>
+                            <li><strong>التبرعات بالعملات المشفرة:</strong> التبرع عبر عملة USDT اختياري تماماً؛ يرجى التأكد من اختيار شبكة <strong>BEP20 (BNB Smart Chain)</strong> قبل التحويل، حيث لا يمكن استرجاع التحويلات المرسلة على شبكات خاطئة.</li>
+                        </ul>
+                    `
+                },
+                en: {
+                    title: '⚠️ Disclaimer',
+                    body: `
+                        <ul>
+                            <li><strong>Educational Purposes Only:</strong> All content on Knowledge World, including Medicine and Science sections, is provided for general informational and educational purposes only.</li>
+                            <li><strong>Medical Disclaimer:</strong> Medical articles do not constitute professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.</li>
+                            <li><strong>Cryptocurrency Donations:</strong> USDT contributions are strictly voluntary. Please verify that you select the <strong>BEP20 (BNB Smart Chain)</strong> network before sending, as transfers on unsupported networks cannot be recovered.</li>
+                        </ul>
+                    `
+                }
             }
         };
 
@@ -217,7 +416,7 @@
                 en: { title: 'Medicine', desc: 'Health, diseases, and human anatomy', hint: 'medicine anatomy' },
                 items: {
                     ar: [
-                        { name: 'القلب', desc: 'عضلة عضلية تضخ الدم عبر الأوعية الدموية إلى جميع أنحاء الجسم.' },
+                        { name: 'القلب', desc: 'عضو عضلي يضخ الدم عبر الأوعية الدموية إلى جميع أنحاء الجسم.' },
                         { name: 'الطب الباطني', desc: 'تشخيص وعلاج الأمراض الداخلية والمزمنة.' }
                     ],
                     en: [
@@ -346,6 +545,16 @@
             document.getElementById('articlePanel').classList.add('active');
         }
 
+        function openLegalPage(pageKey) {
+            const page = legalPages[pageKey]?.[currentLang];
+            if (!page) return;
+            hidePanels();
+            document.getElementById('categoriesContainer').style.display = 'none';
+            document.getElementById('articleBody').innerHTML = `<h2>${page.title}</h2>${page.body}`;
+            document.getElementById('articlePanel').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function hidePanels() {
             document.getElementById('resultsPanel').classList.remove('active');
             document.getElementById('articlePanel').classList.remove('active');
@@ -368,7 +577,6 @@
             panel.classList.add('active');
             list.innerHTML = `<div class="status-msg">${ui[currentLang].searching}</div>`;
 
-            // 1) البحث المحلي ضمن القسم المختار
             const localMatches = [];
             const scope = selectedCategory === 'all'
                 ? categories
@@ -387,7 +595,6 @@
                 });
             });
 
-            // 2) البحث الحي في ويكيبيديا مع سياق القسم المختار
             const catObj = categories.find(c => c.id === selectedCategory);
             const wikiQuery = catObj ? `${query} ${catObj[currentLang].hint}` : query;
             const wikiMatches = await searchWikipedia(wikiQuery, currentLang);
@@ -398,7 +605,7 @@
                 return;
             }
 
-            list.innerHTML = all.map((r, idx) => `
+            list.innerHTML = all.map(r => `
                 <div class="result-item" onclick='openResult(${JSON.stringify(r).replace(/'/g, "&#39;")})'>
                     <div class="result-meta">${r.catTitle || ''}</div>
                     <div class="result-title">${r.title}</div>
@@ -455,8 +662,18 @@
             }
         }
 
+        function copyWallet() {
+            const addr = document.getElementById('usdtAddress').textContent.trim();
+            const btn = document.getElementById('copyWalletBtn');
+            navigator.clipboard.writeText(addr).then(() => {
+                btn.textContent = ui[currentLang].copiedBtn;
+                setTimeout(() => { btn.textContent = ui[currentLang].copyBtn; }, 2500);
+            });
+        }
+
         function setLanguage(lang) {
             currentLang = lang;
+            localStorage.setItem('kw_lang', lang);
             document.documentElement.lang = lang;
             document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
             document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
@@ -469,6 +686,21 @@
             document.getElementById('backResultsBtn').textContent = t.back;
             document.getElementById('backArticleBtn').textContent = t.back;
             document.getElementById('resultsTitle').textContent = t.resultsTitle;
+
+            document.getElementById('adLabel').textContent = t.adLabel;
+            document.getElementById('adSlot').textContent = t.adSlot;
+            document.getElementById('srvLabel').textContent = t.srvLabel;
+            document.getElementById('srvTitle').textContent = t.srvTitle;
+            document.getElementById('srvDesc').textContent = t.srvDesc;
+            document.getElementById('srvBtn').textContent = t.srvBtn;
+            document.getElementById('cryptoLabel').textContent = t.cryptoLabel;
+            document.getElementById('cryptoTitle').textContent = t.cryptoTitle;
+            document.getElementById('cryptoDesc').innerHTML = t.cryptoDesc;
+            document.getElementById('copyWalletBtn').textContent = t.copyBtn;
+
+            document.getElementById('linkAbout').textContent = t.linkAbout;
+            document.getElementById('linkPrivacy').textContent = t.linkPrivacy;
+            document.getElementById('linkDisclaimer').textContent = t.linkDisclaimer;
             document.getElementById('footerText').textContent = t.footer;
 
             renderFilters();
@@ -477,8 +709,7 @@
         }
 
         // تشغيل أولي
-        renderFilters();
-        renderCategoriesGrid();
+        setLanguage(currentLang);
     </script>
 </body>
 </html>
