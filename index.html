@@ -76,7 +76,7 @@
         }
 
         .filter-bar {
-            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px;
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 14px;
         }
         .filter-chip {
             padding: 8px 15px; border-radius: 20px; border: none; cursor: pointer;
@@ -85,7 +85,7 @@
         }
         .filter-chip.active { background: #fff; color: #4b5bd6; }
 
-        .search-container { margin: 14px 0 26px; display: flex; gap: 10px; }
+        .search-container { margin: 12px 0 12px; display: flex; gap: 10px; }
         .search-box {
             flex: 1; padding: 15px 22px; border: none; border-radius: 50px;
             font-size: 1em; background: var(--surface); color: var(--text-main);
@@ -96,6 +96,22 @@
             padding: 15px 28px; background: var(--surface); border: none; border-radius: 50px;
             cursor: pointer; font-weight: bold; font-size: 1.1em; color: var(--accent);
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .history-bar {
+            display: none; flex-wrap: wrap; gap: 8px; align-items: center;
+            margin-bottom: 22px; padding: 10px 14px; border-radius: 14px;
+            background: rgba(255,255,255,0.14); color: #fff; font-size: 0.88em;
+        }
+        .history-bar.visible { display: flex; }
+        .history-chip {
+            border: none; border-radius: 16px; padding: 5px 12px; cursor: pointer;
+            background: var(--surface); color: var(--text-main); font-weight: 600; font-size: 0.86em;
+        }
+        .history-clear {
+            margin-inline-start: auto; border: 1px solid rgba(255,255,255,0.5);
+            background: transparent; color: #fff; border-radius: 16px; padding: 4px 10px;
+            cursor: pointer; font-size: 0.82em;
         }
 
         .categories {
@@ -253,15 +269,18 @@
         <div class="search-container">
             <input type="text" id="searchInput" class="search-box"
                    placeholder="ابحث عن أي شيء داخل القسم المختار..."
-                   onkeydown="if(event.key==='Enter') runSearch()">
-            <button class="search-btn" onclick="runSearch()">🔍</button>
+                   onkeydown="if(event.key==='Enter') runSearch(true)">
+            <button class="search-btn" onclick="runSearch(true)">🔍</button>
         </div>
+
+        <div class="history-bar" id="historyBar"></div>
 
         <div class="categories" id="categoriesContainer"></div>
 
         <div class="panel" id="resultsPanel">
             <div class="toolbar-row">
                 <button class="back-btn" id="backResultsBtn" onclick="goHome()">→ العودة للأقسام</button>
+                <button class="save-btn" id="allCatsBtn" style="display:none;" onclick="switchToAllCategoriesSearch()">🌐 البحث في كل الأقسام</button>
             </div>
             <h2 id="resultsTitle">نتائج البحث</h2>
             <div id="resultsList"></div>
@@ -294,7 +313,7 @@
                     <option value="research">بحث أكاديمي / محاسبي / اقتصادي</option>
                     <option value="feasibility">دراسة جدوى مبسطة</option>
                     <option value="summary">تلخيص كتاب أو مقال</option>
-                    <option value="math">شرح ودروس رياضيات</option>
+                    <option value="trading">شرح تداول وتحليل فني (Spot / مؤشرات / إدارة مخاطر)</option>
                 </select>
 
                 <select id="srvBudget" onchange="syncServiceLink()">
@@ -314,7 +333,7 @@
 
                 <div class="toolbar-row">
                     <button class="action-btn" onclick="copyServiceRequest()">📋 نسخ نص الطلب</button>
-                    <a class="action-btn crypto-btn" id="tgShareLink" href="https://t.me/share/url?url=https%3A%2F%2Fe-l-world.vercel.app" target="_blank" rel="noopener">✈️ إرسال الطلب عبر تيليغرام</a>
+                    <a class="action-btn crypto-btn" id="tgShareLink" href="https://t.me/RADDWAN07" target="_blank" rel="noopener">✈️ إرسال الطلب عبر تيليغرام (@RADDWAN07)</a>
                 </div>
                 <div class="status-msg" id="srvStatus" style="padding:8px;text-align:start;"></div>
             </div>
@@ -363,7 +382,6 @@
 
     <script>
         const TELEGRAM_USERNAME = 'RADDWAN07';
-
         const USDT_WALLET = '0xe6f04fef08a831e0c712ee2e5f5c7ef7aa155a77';
 
         let currentLang = localStorage.getItem('kw_lang') || 'ar';
@@ -372,6 +390,7 @@
         let currentArticle = null;
         let lastSearchResults = [];
         let savedArticles = JSON.parse(localStorage.getItem('kw_saved') || '[]');
+        let searchHistory = JSON.parse(localStorage.getItem('kw_history') || '[]');
 
         const facts = {
             ar: [
@@ -393,10 +412,13 @@
                 saved: '⭐ المحفوظات', serviceNav: '📝 اطلب خدمة',
                 nextFact: '🔄 معلومة أخرى', shareFact: '📤 مشاركة',
                 all: 'كل الأقسام', placeholder: 'ابحث عن أي شيء داخل القسم المختار...',
-                back: '→ العودة للأقسام', save: '⭐ حفظ للمفضلة', savedBadge: '✅ محفوظ في المفضلة',
+                back: '→ العودة للأقسام', allCatsBtn: '🌐 البحث في كل الأقسام',
+                save: '⭐ حفظ للمفضلة', savedBadge: '✅ محفوظ في المفضلة',
                 resultsTitle: 'نتائج البحث', searching: 'جاري البحث في الموسوعة وداخل الأقسام...',
                 noResults: 'لم يتم العثور على نتائج. جرّب كلمة أخرى أو اختر "كل الأقسام".',
                 noSaved: 'لا توجد مقالات محفوظة بعد.', localBadge: 'مقال أصلي', wikiBadge: 'ويكيبيديا',
+                scopeMatch: 'ضمن القسم المختار', scopeBroad: 'نتيجة عامة',
+                historyLabel: 'آخر عمليات البحث:', clearHistory: 'مسح السجل',
                 openWiki: 'قراءة المقال الكامل على ويكيبيديا ↗',
                 adLabel: 'مساحة إعلانية / شراكة', adSlot: 'مساحة مخصصة للرعاة والإعلانات — للتواصل والإعلان راسلنا',
                 srvLabel: 'خدمات معرفية وأكاديمية', srvTitle: 'تحتاج بحثاً أو ملخصاً مخصصاً؟',
@@ -415,10 +437,13 @@
                 saved: '⭐ Saved', serviceNav: '📝 Order Service',
                 nextFact: '🔄 Next Fact', shareFact: '📤 Share',
                 all: 'All Categories', placeholder: 'Search anything inside the selected category...',
-                back: '← Back to Categories', save: '⭐ Save Article', savedBadge: '✅ Saved',
+                back: '← Back to Categories', allCatsBtn: '🌐 Search All Categories',
+                save: '⭐ Save Article', savedBadge: '✅ Saved',
                 resultsTitle: 'Search Results', searching: 'Searching across categories and live encyclopedia...',
                 noResults: 'No results found. Try another keyword or choose "All Categories".',
                 noSaved: 'No saved articles yet.', localBadge: 'Original Article', wikiBadge: 'Wikipedia',
+                scopeMatch: 'In Selected Category', scopeBroad: 'General Match',
+                historyLabel: 'Recent searches:', clearHistory: 'Clear',
                 openWiki: 'Read full article on Wikipedia ↗',
                 adLabel: 'Advertising / Partnership Space', adSlot: 'Reserved space for sponsors & ads — Contact us for partnerships',
                 srvLabel: 'Knowledge & Academic Services', srvTitle: 'Need a Custom Research or Summary?',
@@ -547,12 +572,12 @@
                 en: { title: 'ℹ️ About Us - Knowledge World', body: '<p><strong>Knowledge World</strong> is a bilingual knowledge portal combining original articles and live search. Custom requests start at $5 and begin only after confirmation and USDT (BEP20) transfer.</p>' }
             },
             privacy: {
-                ar: { title: '🔒 سياسة الخصوصية', body: '<ul><li>لا نجمع بيانات شخصية للتصفح.</li><li>نستخدم التخزين المحلي لحفظ اللغة والوضع الليلي والمقالات المفضلة.</li><li>تخضع الإعلانات الخارجية لسياسات الشبكات المعتمدة.</li></ul>' },
-                en: { title: '🔒 Privacy Policy', body: '<ul><li>No personal data is collected for browsing.</li><li>LocalStorage saves your language, theme, and saved articles.</li><li>Third-party ads follow their own privacy policies.</li></ul>' }
+                ar: { title: '🔒 سياسة الخصوصية', body: '<ul><li>لا نجمع بيانات شخصية للتصفح.</li><li>نستخدم التخزين المحلي لحفظ اللغة والوضع الليلي والمقالات المفضلة وسجل آخر 5 عمليات بحث.</li><li>تخضع الإعلانات الخارجية لسياسات الشبكات المعتمدة.</li></ul>' },
+                en: { title: '🔒 Privacy Policy', body: '<ul><li>No personal data is collected for browsing.</li><li>LocalStorage saves your language, theme, saved articles, and last 5 searches.</li><li>Third-party ads follow their own privacy policies.</li></ul>' }
             },
             disclaimer: {
-                ar: { title: '⚠️ إخلاء المسؤولية', body: '<ul><li>المحتوى تعليمي ولا يُعد استشارة طبية أو استثمارية.</li><li>التبرع بعملة USDT اختياري؛ تأكد من اختيار شبكة <strong>BEP20</strong> قبل الإرسال.</li></ul>' },
-                en: { title: '⚠️ Disclaimer', body: '<ul><li>Content is informational and not medical or investment advice.</li><li>USDT donations are optional; verify the <strong>BEP20</strong> network before sending.</li></ul>' }
+                ar: { title: '⚠️ إخلاء المسؤولية', body: '<ul><li>المحتوى والخدمات التعليمية تخص المعرفة والتحليل وإدارة المخاطر (بما في ذلك التداول الفوري) ولا تُعد استشارة طبية أو استثمارية أو توصية تداول أو ضماناً للربح.</li><li>التبرع بعملة USDT اختياري؛ تأكد من اختيار شبكة <strong>BEP20</strong> قبل الإرسال.</li></ul>' },
+                en: { title: '⚠️ Disclaimer', body: '<ul><li>Content and educational services (including spot trading analysis and risk management) are informational only and do not constitute medical, investment, or trading advice or guaranteed returns.</li><li>USDT donations are optional; verify the <strong>BEP20</strong> network before sending.</li></ul>' }
             }
         };
 
@@ -587,6 +612,40 @@
             }
         }
 
+        function saveSearchHistory(query) {
+            const clean = query.trim();
+            if (!clean) return;
+            searchHistory = [clean, ...searchHistory.filter(q => q.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+            localStorage.setItem('kw_history', JSON.stringify(searchHistory));
+            renderHistoryBar();
+        }
+
+        function clearSearchHistory() {
+            searchHistory = [];
+            localStorage.removeItem('kw_history');
+            renderHistoryBar();
+        }
+
+        function renderHistoryBar() {
+            const bar = document.getElementById('historyBar');
+            if (!searchHistory.length) {
+                bar.classList.remove('visible');
+                bar.innerHTML = '';
+                return;
+            }
+            bar.classList.add('visible');
+            bar.innerHTML = `
+                <span>🕒 ${ui[currentLang].historyLabel}</span>
+                ${searchHistory.map(q => `<button class="history-chip" onclick="useHistoryQuery(${JSON.stringify(q).replace(/"/g, '&quot;')})">${q}</button>`).join('')}
+                <button class="history-clear" onclick="clearSearchHistory()">${ui[currentLang].clearHistory}</button>
+            `;
+        }
+
+        function useHistoryQuery(q) {
+            document.getElementById('searchInput').value = q;
+            runSearch(false);
+        }
+
         function updateSavedCount() { document.getElementById('savedCount').textContent = savedArticles.length; }
         function toggleTheme() {
             document.body.classList.toggle('dark');
@@ -614,9 +673,14 @@
         function selectCategoryFilter(catId) {
             selectedCategory = catId;
             renderFilters();
-            if (document.getElementById('searchInput').value.trim()) runSearch();
+            if (document.getElementById('searchInput').value.trim()) runSearch(false);
             else if (catId !== 'all') openLocalCategory(catId);
             else goHome();
+        }
+        function switchToAllCategoriesSearch() {
+            selectedCategory = 'all';
+            renderFilters();
+            runSearch(false);
         }
         function renderCategoriesGrid() {
             const grid = document.getElementById('categoriesContainer');
@@ -696,12 +760,17 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        async function runSearch() {
+        async function runSearch(recordHistory = true) {
             const query = document.getElementById('searchInput').value.trim();
             if (!query) { goHome(); return; }
+            if (recordHistory) saveSearchHistory(query);
+
             hideAllPanels();
             document.getElementById('categoriesContainer').style.display = 'none';
             const list = document.getElementById('resultsList');
+            const allCatsBtn = document.getElementById('allCatsBtn');
+            allCatsBtn.style.display = selectedCategory === 'all' ? 'none' : 'inline-block';
+
             document.getElementById('resultsPanel').classList.add('active');
             list.innerHTML = `<div class="status-msg">${ui[currentLang].searching}</div>`;
 
@@ -710,7 +779,13 @@
             scope.forEach(cat => {
                 cat.items[currentLang].forEach(item => {
                     if (`${item.name} ${item.desc}`.toLowerCase().includes(query.toLowerCase())) {
-                        localMatches.push({ source: 'local', catTitle: cat[currentLang].title, title: item.name, snippet: item.desc });
+                        localMatches.push({
+                            source: 'local',
+                            catTitle: cat[currentLang].title,
+                            scopeBadge: selectedCategory === 'all' ? ui[currentLang].scopeBroad : ui[currentLang].scopeMatch,
+                            title: item.name,
+                            snippet: item.desc
+                        });
                     }
                 });
             });
@@ -726,7 +801,7 @@
             }
             list.innerHTML = lastSearchResults.map((r, idx) => `
                 <div class="result-item" onclick="openSearchResultByIndex(${idx})">
-                    <div class="result-meta">${r.catTitle || ''}</div>
+                    <div class="result-meta">${r.catTitle || ''} • ${r.scopeBadge || ''}</div>
                     <div class="result-title">${r.title}</div>
                     <div class="result-text">${r.snippet}</div>
                     <span class="badge-source">${r.source === 'local' ? ui[currentLang].localBadge : ui[currentLang].wikiBadge}</span>
@@ -741,6 +816,7 @@
                 return (data?.query?.search || []).map(it => ({
                     source: 'wiki',
                     catTitle: selectedCategory === 'all' ? ui[lang].all : categories.find(c => c.id === selectedCategory)?.[lang]?.title,
+                    scopeBadge: selectedCategory === 'all' ? ui[lang].scopeBroad : ui[lang].scopeMatch,
                     title: it.title,
                     snippet: it.snippet.replace(/<[^>]+>/g, '')
                 }));
@@ -818,6 +894,7 @@
             document.getElementById('shareFactBtn').textContent = t.shareFact;
             document.getElementById('searchInput').placeholder = t.placeholder;
             document.getElementById('backResultsBtn').textContent = t.back;
+            document.getElementById('allCatsBtn').textContent = t.allCatsBtn;
             document.getElementById('backArticleBtn').textContent = t.back;
             document.getElementById('backSavedBtn').textContent = t.back;
             document.getElementById('backServiceBtn').textContent = t.back;
@@ -839,6 +916,7 @@
 
             renderFact();
             renderFilters();
+            renderHistoryBar();
             renderCategoriesGrid();
             syncServiceLink();
         }
