@@ -210,4 +210,642 @@
         footer { text-align: center; color: #fff; padding: 20px 10px; opacity: 0.95; }
         .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 12px; }
         .footer-link-btn {
-            background: rgba(255,
+            background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.45);
+            padding: 6px 14px; border-radius: 18px; cursor: pointer; font-size: 0.88em;
+        }
+        .footer-link-btn:hover { background: #fff; color: #4b5bd6; }
+
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @media (max-width: 768px) {
+            .search-container { flex-direction: column; }
+            .header-title { font-size: 1.85em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-title">
+                <span class="globe-icon">🌍</span>
+                <span id="siteTitle">عالم المعرفة</span>
+            </div>
+            <p class="header-subtitle" id="siteSubtitle">مصدرك الموثوق للمعلومات الدقيقة</p>
+        </header>
+
+        <div class="top-controls">
+            <button class="ctrl-btn active" id="btn-ar" onclick="setLanguage('ar')">العربية</button>
+            <button class="ctrl-btn" id="btn-en" onclick="setLanguage('en')">English</button>
+            <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+            <button class="ctrl-btn" id="savedBtn" onclick="openSavedPanel()">⭐ المحفوظات (<span id="savedCount">0</span>)</button>
+            <button class="ctrl-btn" id="serviceNavBtn" onclick="openServicePanel()">📝 اطلب خدمة</button>
+        </div>
+
+        <div class="fact-banner">
+            <div class="fact-text" id="dailyFactText"></div>
+            <div class="fact-actions">
+                <button class="mini-btn" id="nextFactBtn" onclick="nextFact()">🔄 معلومة أخرى</button>
+                <button class="mini-btn" id="shareFactBtn" onclick="shareFact()">📤 مشاركة</button>
+            </div>
+        </div>
+
+        <div class="filter-bar" id="filterBar"></div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-box"
+                   placeholder="ابحث عن أي شيء داخل القسم المختار..."
+                   onkeydown="if(event.key==='Enter') runSearch()">
+            <button class="search-btn" onclick="runSearch()">🔍</button>
+        </div>
+
+        <div class="categories" id="categoriesContainer"></div>
+
+        <div class="panel" id="resultsPanel">
+            <div class="toolbar-row">
+                <button class="back-btn" id="backResultsBtn" onclick="goHome()">→ العودة للأقسام</button>
+            </div>
+            <h2 id="resultsTitle">نتائج البحث</h2>
+            <div id="resultsList"></div>
+        </div>
+
+        <div class="panel" id="articlePanel">
+            <div class="toolbar-row">
+                <button class="back-btn" id="backArticleBtn" onclick="goHome()">→ العودة للأقسام</button>
+                <button class="save-btn" id="saveArticleBtn" onclick="toggleSaveCurrentArticle()">⭐ حفظ للمفضلة</button>
+            </div>
+            <div id="articleBody"></div>
+        </div>
+
+        <div class="panel" id="savedPanel">
+            <div class="toolbar-row">
+                <button class="back-btn" id="backSavedBtn" onclick="goHome()">→ العودة للأقسام</button>
+            </div>
+            <h2 id="savedTitle">⭐ المقالات المحفوظة</h2>
+            <div id="savedList"></div>
+        </div>
+
+        <div class="panel" id="servicePanel">
+            <div class="toolbar-row">
+                <button class="back-btn" id="backServiceBtn" onclick="goHome()">→ العودة للأقسام</button>
+            </div>
+            <h2 id="servicePanelTitle">📝 طلب بحث أو خدمة مخصصة (يبدأ من 5$)</h2>
+            <p id="servicePanelDesc">الحد الأدنى للطلبات عبر تيليغرام هو <strong>5$</strong>. لا يبدأ التنفيذ إلا بعد تأكيد التفاصيل والتحويل عبر USDT (شبكة BEP20) إلى محفظة Bitget.</p>
+            <div class="service-form">
+                <select id="srvType" onchange="syncServiceLink()">
+                    <option value="research">بحث أكاديمي / محاسبي / اقتصادي</option>
+                    <option value="feasibility">دراسة جدوى مبسطة</option>
+                    <option value="summary">تلخيص كتاب أو مقال</option>
+                    <option value="math">شرح ودروس رياضيات</option>
+                </select>
+
+                <select id="srvBudget" onchange="syncServiceLink()">
+                    <option value="5$ (الحد الأدنى - ملخص/استشارة سريعة)">5$ — الحد الأدنى (ملخص أو استشارة سريعة)</option>
+                    <option value="15$ - 25$ (بحث متوسط / مراجعة شاملة)">15$ - 25$ — بحث متوسط / مراجعة شاملة</option>
+                    <option value="50$+ (دراسة جدوى أو مشروع متكامل)">50$+ — دراسة جدوى أو مشروع متكامل</option>
+                </select>
+
+                <input type="text" id="srvTopic" oninput="syncServiceLink()" placeholder="عنوان الموضوع أو المطلوب...">
+                <input type="text" id="srvTx" oninput="syncServiceLink()" placeholder="رقم عملية التحويل TxID (اختياري الآن، مطلوب قبل البدء)">
+                <textarea id="srvNotes" rows="4" oninput="syncServiceLink()" placeholder="اكتب التفاصيل، اللغة المطلوبة، والمدة..."></textarea>
+
+                <div class="wallet-box">
+                    <span class="network-badge">USDT • Bitget • BEP20</span>
+                    <code class="wallet-address" data-wallet-display></code>
+                </div>
+
+                <div class="toolbar-row">
+                    <button class="action-btn" onclick="copyServiceRequest()">📋 نسخ نص الطلب</button>
+                    <a class="action-btn crypto-btn" id="tgShareLink" href="https://t.me/share/url?url=https%3A%2F%2Fe-l-world.vercel.app" target="_blank" rel="noopener">✈️ إرسال الطلب عبر تيليغرام</a>
+                </div>
+                <div class="status-msg" id="srvStatus" style="padding:8px;text-align:start;"></div>
+            </div>
+        </div>
+
+        <section class="monetization-box" id="monetizationBox">
+            <div class="monetization-grid">
+                <div class="m-card">
+                    <div>
+                        <div class="m-card-label" id="adLabel">مساحة إعلانية / شراكة</div>
+                        <div class="ad-slot" id="adSlot">مساحة مخصصة للرعاة والإعلانات — للتواصل والإعلان راسلنا</div>
+                    </div>
+                </div>
+                <div class="m-card">
+                    <div>
+                        <div class="m-card-label" id="srvLabel">خدمات معرفية وأكاديمية</div>
+                        <div class="m-card-title" id="srvTitle">تحتاج بحثاً أو ملخصاً مخصصاً؟</div>
+                        <p class="m-card-desc" id="srvDesc">إعداد تقارير، ملخصات أكاديمية، ودراسات مبسطة باللغتين العربية والإنجليزية بدقة واحترافية.</p>
+                    </div>
+                    <button class="action-btn" id="srvBtn" onclick="openServicePanel()">اطلب الخدمة الآن</button>
+                </div>
+                <div class="m-card crypto">
+                    <div>
+                        <div class="m-card-label" id="cryptoLabel">ادعم استمرار الموقع ❤️</div>
+                        <div class="m-card-title" id="cryptoTitle">التبرع عبر عملة USDT</div>
+                        <p class="m-card-desc" id="cryptoDesc">مساهمتك تساعدنا في تطوير المحتوى وإبقاء المنصة مجانية. الإرسال عبر شبكة <strong>BEP20</strong> حصراً:</p>
+                        <div class="wallet-box">
+                            <span class="network-badge">USDT • Network: BEP20 (BSC)</span>
+                            <code class="wallet-address" id="usdtAddress" data-wallet-display></code>
+                        </div>
+                    </div>
+                    <button class="action-btn crypto-btn" id="copyWalletBtn" onclick="copyWallet()">📋 نسخ عنوان المحفظة</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <button class="footer-link-btn" id="linkAbout" onclick="openLegalPage('about')">من نحن</button>
+                <button class="footer-link-btn" id="linkPrivacy" onclick="openLegalPage('privacy')">سياسة الخصوصية</button>
+                <button class="footer-link-btn" id="linkDisclaimer" onclick="openLegalPage('disclaimer')">إخلاء المسؤولية</button>
+            </div>
+            <p id="footerText">&copy; 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة</p>
+        </footer>
+    </div>
+
+    <script>
+        const TELEGRAM_USERNAME = ''; // ضع معرفك بدون @ مثل: my_username لإرسال مباشر لحسابك
+        const USDT_WALLET = '0xe6f04fef08a831e0c712ee2e5f5c7ef7aa155a77';
+
+        let currentLang = localStorage.getItem('kw_lang') || 'ar';
+        let selectedCategory = 'all';
+        let factIndex = 0;
+        let currentArticle = null;
+        let lastSearchResults = [];
+        let savedArticles = JSON.parse(localStorage.getItem('kw_saved') || '[]');
+
+        const facts = {
+            ar: [
+                '💡 معلومة اليوم: الفائدة المركبة والادخار المنتظم هما أساس بناء الثروة طويلة الأجل.',
+                '💡 معلومة اليوم: قلب الإنسان ينبض نحو 100,000 مرة يومياً لضخ الدم في الجسم.',
+                '💡 معلومة اليوم: الحوسبة السحابية تتيح تشغيل أنظمة ضخمة دون امتلاك خوادم محلية.'
+            ],
+            en: [
+                '💡 Daily Fact: Compounding and disciplined saving are core pillars of long-term wealth.',
+                '💡 Daily Fact: The human heart beats roughly 100,000 times every day.',
+                '💡 Daily Fact: Cloud computing enables scalable systems without local server hardware.'
+            ]
+        };
+
+        const ui = {
+            ar: {
+                title: 'عالم المعرفة', subtitle: 'مصدرك الموثوق للمعلومات الدقيقة',
+                themeDark: '🌙 الوضع الليلي', themeLight: '☀️ الوضع النهاري',
+                saved: '⭐ المحفوظات', serviceNav: '📝 اطلب خدمة',
+                nextFact: '🔄 معلومة أخرى', shareFact: '📤 مشاركة',
+                all: 'كل الأقسام', placeholder: 'ابحث عن أي شيء داخل القسم المختار...',
+                back: '→ العودة للأقسام', save: '⭐ حفظ للمفضلة', savedBadge: '✅ محفوظ في المفضلة',
+                resultsTitle: 'نتائج البحث', searching: 'جاري البحث في الموسوعة وداخل الأقسام...',
+                noResults: 'لم يتم العثور على نتائج. جرّب كلمة أخرى أو اختر "كل الأقسام".',
+                noSaved: 'لا توجد مقالات محفوظة بعد.', localBadge: 'مقال أصلي', wikiBadge: 'ويكيبيديا',
+                openWiki: 'قراءة المقال الكامل على ويكيبيديا ↗',
+                adLabel: 'مساحة إعلانية / شراكة', adSlot: 'مساحة مخصصة للرعاة والإعلانات — للتواصل والإعلان راسلنا',
+                srvLabel: 'خدمات معرفية وأكاديمية', srvTitle: 'تحتاج بحثاً أو ملخصاً مخصصاً؟',
+                srvDesc: 'إعداد تقارير، ملخصات أكاديمية، ودراسات مبسطة باللغتين العربية والإنجليزية بدقة واحترافية.',
+                srvBtn: 'اطلب الخدمة الآن', cryptoLabel: 'ادعم استمرار الموقع ❤️', cryptoTitle: 'التبرع عبر عملة USDT',
+                cryptoDesc: 'مساهمتك تساعدنا في تطوير المحتوى وإبقاء المنصة مجانية. الإرسال عبر شبكة <strong>BEP20</strong> حصراً:',
+                copyBtn: '📋 نسخ عنوان المحفظة', copiedBtn: '✅ تم نسخ العنوان بنجاح!',
+                copyFailed: 'تعذر النسخ تلقائياً؛ انسخ العنوان يدوياً.',
+                linkAbout: 'من نحن', linkPrivacy: 'سياسة الخصوصية', linkDisclaimer: 'إخلاء المسؤولية',
+                footer: '© 2026 عالم المعرفة (Knowledge World) | جميع الحقوق محفوظة',
+                copiedReq: '✅ تم نسخ نص الطلب. يمكنك لصقه في تيليغرام أو منصات العمل الحر.'
+            },
+            en: {
+                title: 'Knowledge World', subtitle: 'Your Trusted Source for Accurate Information',
+                themeDark: '🌙 Dark Mode', themeLight: '☀️ Light Mode',
+                saved: '⭐ Saved', serviceNav: '📝 Order Service',
+                nextFact: '🔄 Next Fact', shareFact: '📤 Share',
+                all: 'All Categories', placeholder: 'Search anything inside the selected category...',
+                back: '← Back to Categories', save: '⭐ Save Article', savedBadge: '✅ Saved',
+                resultsTitle: 'Search Results', searching: 'Searching across categories and live encyclopedia...',
+                noResults: 'No results found. Try another keyword or choose "All Categories".',
+                noSaved: 'No saved articles yet.', localBadge: 'Original Article', wikiBadge: 'Wikipedia',
+                openWiki: 'Read full article on Wikipedia ↗',
+                adLabel: 'Advertising / Partnership Space', adSlot: 'Reserved space for sponsors & ads — Contact us for partnerships',
+                srvLabel: 'Knowledge & Academic Services', srvTitle: 'Need a Custom Research or Summary?',
+                srvDesc: 'Professional reports, academic summaries, and simplified studies in Arabic and English.',
+                srvBtn: 'Order Service Now', cryptoLabel: 'Support Our Platform ❤️', cryptoTitle: 'Donate via USDT',
+                cryptoDesc: 'Your contribution helps keep the platform free. Send via <strong>BEP20</strong> network only:',
+                copyBtn: '📋 Copy Wallet Address', copiedBtn: '✅ Address Copied!',
+                copyFailed: 'Auto-copy unavailable; please copy the address manually.',
+                linkAbout: 'About Us', linkPrivacy: 'Privacy Policy', linkDisclaimer: 'Disclaimer',
+                footer: '© 2026 Knowledge World | All Rights Reserved',
+                copiedReq: '✅ Request text copied. Paste it in Telegram or your freelance channel.'
+            }
+        };
+
+        const categories = [
+            {
+                id: 'economics', icon: '📈',
+                ar: { title: 'الاقتصاد والمال', desc: 'إدارة الميزانية، الاستثمار طويل الأجل، ودراسات الجدوى', hint: 'اقتصاد استثمار' },
+                en: { title: 'Economics & Finance', desc: 'Budgeting, long-term investing, and feasibility studies', hint: 'economics finance' },
+                items: {
+                    ar: [
+                        { name: 'القيمة الزمنية للنقود', desc: 'مبدأ أن المبلغ النقدي اليوم يختلف في قيمته عن المبلغ نفسه مستقبلاً بسبب العائد والتضخم.' },
+                        { name: 'الاستثمار طويل الأجل بدون رافعة', desc: 'التركيز على جودة الأصول وتقليل المخاطر وتجنب التداول المفرط.' }
+                    ],
+                    en: [
+                        { name: 'Time Value of Money', desc: 'Money available today has different value than the same sum in the future due to yield and inflation.' },
+                        { name: 'Unleveraged Long-Term Investing', desc: 'Prioritizing asset quality, risk control, and avoiding overtrading.' }
+                    ]
+                }
+            },
+            {
+                id: 'history', icon: '📚',
+                ar: { title: 'التاريخ', desc: 'الأحداث التاريخية والحضارات القديمة', hint: 'تاريخ حضارة' },
+                en: { title: 'History', desc: 'Historical events and ancient civilizations', hint: 'history civilization' },
+                items: {
+                    ar: [
+                        { name: 'الحضارة المصرية القديمة', desc: 'اشتهرت بالأهرامات والكتابة الهيروغليفية.' },
+                        { name: 'الحضارة الإسلامية', desc: 'أسهمت في الطب والرياضيات والفلك.' }
+                    ],
+                    en: [
+                        { name: 'Ancient Egypt', desc: 'Famous for pyramids and hieroglyphics.' },
+                        { name: 'Islamic Civilization', desc: 'Contributed to medicine, math, and astronomy.' }
+                    ]
+                }
+            },
+            {
+                id: 'medicine', icon: '⚕️',
+                ar: { title: 'الطب', desc: 'الصحة والأمراض وأعضاء الجسم', hint: 'طب صحة' },
+                en: { title: 'Medicine', desc: 'Health, diseases, and human anatomy', hint: 'medicine anatomy' },
+                items: {
+                    ar: [
+                        { name: 'القلب', desc: 'عضلة عضلية تضخ الدم عبر الأوعية الدموية إلى جميع أنحاء الجسم.' },
+                        { name: 'الطب الباطني', desc: 'تشخيص وعلاج الأمراض الداخلية والمزمنة.' }
+                    ],
+                    en: [
+                        { name: 'Heart', desc: 'A muscular organ that pumps blood throughout the circulatory system.' },
+                        { name: 'Internal Medicine', desc: 'Diagnosis and treatment of internal diseases.' }
+                    ]
+                }
+            },
+            {
+                id: 'technology', icon: '💻',
+                ar: { title: 'التكنولوجيا', desc: 'الذكاء الاصطناعي والبرمجة والأنظمة', hint: 'تكنولوجيا حاسوب' },
+                en: { title: 'Technology', desc: 'AI, computing, and modern systems', hint: 'technology computing' },
+                items: {
+                    ar: [
+                        { name: 'الذكاء الاصطناعي', desc: 'أنظمة قادرة على التعلم والتحليل واتخاذ القرار.' },
+                        { name: 'الحوسبة السحابية', desc: 'تشغيل الخوادم والتطبيقات عبر الإنترنت.' }
+                    ],
+                    en: [
+                        { name: 'Artificial Intelligence', desc: 'Systems capable of learning and reasoning.' },
+                        { name: 'Cloud Computing', desc: 'On-demand computing resources over the internet.' }
+                    ]
+                }
+            },
+            {
+                id: 'geography', icon: '🗺️',
+                ar: { title: 'الجغرافيا', desc: 'الدول والمناخ والتضاريس', hint: 'جغرافيا دولة' },
+                en: { title: 'Geography', desc: 'Countries, climate, and landforms', hint: 'geography country' },
+                items: {
+                    ar: [
+                        { name: 'الجغرافيا الطبيعية', desc: 'دراسة الجبال والبحار والمناخ.' },
+                        { name: 'الجغرافيا البشرية', desc: 'دراسة السكان والمدن والاقتصاد.' }
+                    ],
+                    en: [
+                        { name: 'Physical Geography', desc: 'Study of mountains, seas, and climate.' },
+                        { name: 'Human Geography', desc: 'Study of populations, cities, and economies.' }
+                    ]
+                }
+            },
+            {
+                id: 'culture', icon: '🎭',
+                ar: { title: 'الثقافة', desc: 'الفنون والأدب والتراث', hint: 'ثقافة أدب' },
+                en: { title: 'Culture', desc: 'Arts, literature, and heritage', hint: 'culture literature' },
+                items: {
+                    ar: [
+                        { name: 'الأدب', desc: 'الشعر والرواية والمسرح.' },
+                        { name: 'العمارة', desc: 'فن تصميم وبناء المنشآت.' }
+                    ],
+                    en: [
+                        { name: 'Literature', desc: 'Poetry, novels, and drama.' },
+                        { name: 'Architecture', desc: 'The art and science of designing buildings.' }
+                    ]
+                }
+            },
+            {
+                id: 'science', icon: '🔬',
+                ar: { title: 'العلوم', desc: 'الفيزياء والكيمياء والأحياء والفلك', hint: 'علم فيزياء' },
+                en: { title: 'Science', desc: 'Physics, chemistry, biology, and astronomy', hint: 'science physics' },
+                items: {
+                    ar: [
+                        { name: 'الفيزياء', desc: 'دراسة المادة والطاقة والقوى.' },
+                        { name: 'الفلك', desc: 'دراسة النجوم والمجرات والكواكب.' }
+                    ],
+                    en: [
+                        { name: 'Physics', desc: 'Study of matter, energy, and forces.' },
+                        { name: 'Astronomy', desc: 'Study of stars, galaxies, and planets.' }
+                    ]
+                }
+            }
+        ];
+
+        const legalPages = {
+            about: {
+                ar: { title: 'ℹ️ من نحن - عالم المعرفة', body: '<p><strong>عالم المعرفة</strong> منصة معرفية ثنائية اللغة تجمع بين المقالات الأصلية والبحث الفوري، مع أقسام متخصصة في الاقتصاد والمال والعلوم والتاريخ. الطلبات المخصصة تبدأ من 5$ ولا يُبدأ تنفيذها إلا بعد تأكيد التفاصيل والتحويل عبر USDT (BEP20).</p>' },
+                en: { title: 'ℹ️ About Us - Knowledge World', body: '<p><strong>Knowledge World</strong> is a bilingual knowledge portal combining original articles and live search. Custom requests start at $5 and begin only after confirmation and USDT (BEP20) transfer.</p>' }
+            },
+            privacy: {
+                ar: { title: '🔒 سياسة الخصوصية', body: '<ul><li>لا نجمع بيانات شخصية للتصفح.</li><li>نستخدم التخزين المحلي لحفظ اللغة والوضع الليلي والمقالات المفضلة.</li><li>تخضع الإعلانات الخارجية لسياسات الشبكات المعتمدة.</li></ul>' },
+                en: { title: '🔒 Privacy Policy', body: '<ul><li>No personal data is collected for browsing.</li><li>LocalStorage saves your language, theme, and saved articles.</li><li>Third-party ads follow their own privacy policies.</li></ul>' }
+            },
+            disclaimer: {
+                ar: { title: '⚠️ إخلاء المسؤولية', body: '<ul><li>المحتوى تعليمي ولا يُعد استشارة طبية أو استثمارية.</li><li>التبرع بعملة USDT اختياري؛ تأكد من اختيار شبكة <strong>BEP20</strong> قبل الإرسال.</li></ul>' },
+                en: { title: '⚠️ Disclaimer', body: '<ul><li>Content is informational and not medical or investment advice.</li><li>USDT donations are optional; verify the <strong>BEP20</strong> network before sending.</li></ul>' }
+            }
+        };
+
+        function hydrateWallets() {
+            document.querySelectorAll('[data-wallet-display]').forEach(el => {
+                el.textContent = USDT_WALLET;
+            });
+        }
+
+        async function copyToClipboard(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch {
+                // fallback below
+            }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch {
+                return false;
+            }
+        }
+
+        function updateSavedCount() { document.getElementById('savedCount').textContent = savedArticles.length; }
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            const isDark = document.body.classList.contains('dark');
+            localStorage.setItem('kw_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeBtn').textContent = isDark ? ui[currentLang].themeLight : ui[currentLang].themeDark;
+        }
+        function renderFact() { document.getElementById('dailyFactText').textContent = facts[currentLang][factIndex % facts[currentLang].length]; }
+        function nextFact() { factIndex++; renderFact(); }
+        async function shareFact() {
+            const text = `${document.getElementById('dailyFactText').textContent} - ${location.href}`;
+            const ok = await copyToClipboard(text);
+            alert(ok
+                ? (currentLang === 'ar' ? 'تم نسخ المعلومة للمشاركة.' : 'Fact copied to share.')
+                : ui[currentLang].copyFailed);
+        }
+
+        function renderFilters() {
+            const bar = document.getElementById('filterBar');
+            bar.innerHTML = [
+                `<button class="filter-chip ${selectedCategory === 'all' ? 'active' : ''}" onclick="selectCategoryFilter('all')">${ui[currentLang].all}</button>`,
+                ...categories.map(c => `<button class="filter-chip ${selectedCategory === c.id ? 'active' : ''}" onclick="selectCategoryFilter('${c.id}')">${c.icon} ${c[currentLang].title}</button>`)
+            ].join('');
+        }
+        function selectCategoryFilter(catId) {
+            selectedCategory = catId;
+            renderFilters();
+            if (document.getElementById('searchInput').value.trim()) runSearch();
+            else if (catId !== 'all') openLocalCategory(catId);
+            else goHome();
+        }
+        function renderCategoriesGrid() {
+            const grid = document.getElementById('categoriesContainer');
+            const list = selectedCategory === 'all' ? categories : categories.filter(c => c.id === selectedCategory);
+            grid.innerHTML = list.map(c => `
+                <div class="category-card" onclick="openLocalCategory('${c.id}')">
+                    <div class="category-icon">${c.icon}</div>
+                    <div class="category-content">
+                        <div class="category-title">${c[currentLang].title}</div>
+                        <div class="category-description">${c[currentLang].desc}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function hideAllPanels() {
+            ['resultsPanel', 'articlePanel', 'savedPanel', 'servicePanel'].forEach(id => document.getElementById(id).classList.remove('active'));
+        }
+        function goHome() {
+            hideAllPanels();
+            document.getElementById('categoriesContainer').style.display = 'grid';
+            renderCategoriesGrid();
+        }
+        function openSavedPanel() {
+            hideAllPanels();
+            document.getElementById('categoriesContainer').style.display = 'none';
+            const list = document.getElementById('savedList');
+            list.innerHTML = savedArticles.length
+                ? savedArticles.map((a, i) => `<div class="result-item" onclick="openSavedArticle(${i})"><div class="result-title">${a.title}</div><div class="result-text">${a.snippet}</div></div>`).join('')
+                : `<div class="status-msg">${ui[currentLang].noSaved}</div>`;
+            document.getElementById('savedPanel').classList.add('active');
+        }
+        function openSavedArticle(index) {
+            const article = savedArticles[index];
+            if (article) showArticleView(article);
+        }
+        function openServicePanel() {
+            hideAllPanels();
+            document.getElementById('categoriesContainer').style.display = 'none';
+            document.getElementById('servicePanel').classList.add('active');
+            syncServiceLink();
+        }
+
+        function openLocalCategory(catId) {
+            selectedCategory = catId;
+            renderFilters();
+            const cat = categories.find(c => c.id === catId);
+            if (!cat) return;
+            const items = cat.items[currentLang].map(i => `<li><strong>${i.name}:</strong> ${i.desc}</li>`).join('');
+            showArticleView({ title: `${cat.icon} ${cat[currentLang].title}`, snippet: cat[currentLang].desc, html: `<p>${cat[currentLang].desc}</p><ul>${items}</ul>` });
+        }
+
+        function showArticleView(article) {
+            currentArticle = article;
+            hideAllPanels();
+            document.getElementById('categoriesContainer').style.display = 'none';
+            document.getElementById('articleBody').innerHTML = `<h2>${article.title}</h2>${article.html || `<p>${article.snippet}</p>`}`;
+            const exists = savedArticles.some(x => x.title === article.title);
+            document.getElementById('saveArticleBtn').textContent = exists ? ui[currentLang].savedBadge : ui[currentLang].save;
+            document.getElementById('articlePanel').classList.add('active');
+        }
+
+        function toggleSaveCurrentArticle() {
+            if (!currentArticle) return;
+            const idx = savedArticles.findIndex(x => x.title === currentArticle.title);
+            if (idx >= 0) savedArticles.splice(idx, 1);
+            else savedArticles.push({ title: currentArticle.title, snippet: currentArticle.snippet, html: currentArticle.html || `<p>${currentArticle.snippet}</p>` });
+            localStorage.setItem('kw_saved', JSON.stringify(savedArticles));
+            updateSavedCount();
+            document.getElementById('saveArticleBtn').textContent = savedArticles.some(x => x.title === currentArticle.title) ? ui[currentLang].savedBadge : ui[currentLang].save;
+        }
+
+        function openLegalPage(pageKey) {
+            const page = legalPages[pageKey]?.[currentLang];
+            if (!page) return;
+            showArticleView({ title: page.title, snippet: page.title, html: page.body });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function runSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) { goHome(); return; }
+            hideAllPanels();
+            document.getElementById('categoriesContainer').style.display = 'none';
+            const list = document.getElementById('resultsList');
+            document.getElementById('resultsPanel').classList.add('active');
+            list.innerHTML = `<div class="status-msg">${ui[currentLang].searching}</div>`;
+
+            const scope = selectedCategory === 'all' ? categories : categories.filter(c => c.id === selectedCategory);
+            const localMatches = [];
+            scope.forEach(cat => {
+                cat.items[currentLang].forEach(item => {
+                    if (`${item.name} ${item.desc}`.toLowerCase().includes(query.toLowerCase())) {
+                        localMatches.push({ source: 'local', catTitle: cat[currentLang].title, title: item.name, snippet: item.desc });
+                    }
+                });
+            });
+
+            const catObj = categories.find(c => c.id === selectedCategory);
+            const wikiQuery = catObj ? `${query} ${catObj[currentLang].hint}` : query;
+            const wikiMatches = await searchWikipedia(wikiQuery, currentLang);
+            lastSearchResults = [...localMatches, ...wikiMatches];
+
+            if (!lastSearchResults.length) {
+                list.innerHTML = `<div class="status-msg">${ui[currentLang].noResults}</div>`;
+                return;
+            }
+            list.innerHTML = lastSearchResults.map((r, idx) => `
+                <div class="result-item" onclick="openSearchResultByIndex(${idx})">
+                    <div class="result-meta">${r.catTitle || ''}</div>
+                    <div class="result-title">${r.title}</div>
+                    <div class="result-text">${r.snippet}</div>
+                    <span class="badge-source">${r.source === 'local' ? ui[currentLang].localBadge : ui[currentLang].wikiBadge}</span>
+                </div>
+            `).join('');
+        }
+
+        async function searchWikipedia(query, lang) {
+            try {
+                const url = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&utf8=&format=json&origin=*&srlimit=6`;
+                const data = await (await fetch(url)).json();
+                return (data?.query?.search || []).map(it => ({
+                    source: 'wiki',
+                    catTitle: selectedCategory === 'all' ? ui[lang].all : categories.find(c => c.id === selectedCategory)?.[lang]?.title,
+                    title: it.title,
+                    snippet: it.snippet.replace(/<[^>]+>/g, '')
+                }));
+            } catch { return []; }
+        }
+
+        async function openSearchResultByIndex(index) {
+            const item = lastSearchResults[index];
+            if (!item) return;
+            if (item.source === 'local') { showArticleView(item); return; }
+            showArticleView({ title: item.title, snippet: item.snippet, html: `<div class="status-msg">${ui[currentLang].searching}</div>` });
+            try {
+                const sum = await (await fetch(`https://${currentLang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(item.title)}`)).json();
+                const imgHtml = sum.thumbnail?.source ? `<img class="article-thumb" src="${sum.thumbnail.source}" alt="${sum.title}">` : '';
+                const urlHtml = sum.content_urls?.desktop?.page ? `<a class="ext-link" href="${sum.content_urls.desktop.page}" target="_blank" rel="noopener">${ui[currentLang].openWiki}</a>` : '';
+                showArticleView({ title: sum.title || item.title, snippet: sum.extract || item.snippet, html: `${imgHtml}<p>${sum.extract || item.snippet}</p>${urlHtml}` });
+            } catch { showArticleView(item); }
+        }
+
+        async function copyWallet() {
+            const btn = document.getElementById('copyWalletBtn');
+            const ok = await copyToClipboard(USDT_WALLET);
+            btn.textContent = ok ? ui[currentLang].copiedBtn : ui[currentLang].copyFailed;
+            setTimeout(() => { btn.textContent = ui[currentLang].copyBtn; }, 2500);
+        }
+
+        function buildServiceRequestText() {
+            const type = document.getElementById('srvType').selectedOptions[0].text;
+            const budget = document.getElementById('srvBudget').value;
+            const topic = document.getElementById('srvTopic').value.trim() || 'غير محدد';
+            const tx = document.getElementById('srvTx').value.trim() || 'سيتم إرساله للتأكيد';
+            const notes = document.getElementById('srvNotes').value.trim() || 'لا توجد ملاحظات إضافية';
+
+            return [
+                'طلب خدمة مدفوعة (حد أدنى 5$) - عالم المعرفة',
+                `النوع: ${type}`,
+                `الباقة/الميزانية: ${budget}`,
+                `الموضوع: ${topic}`,
+                `التفاصيل: ${notes}`,
+                `الدفع: USDT (BEP20) - ${USDT_WALLET}`,
+                `إثبات التحويل (TxID): ${tx}`
+            ].join('\n');
+        }
+
+        function syncServiceLink() {
+            const text = encodeURIComponent(buildServiceRequestText());
+            const linkEl = document.getElementById('tgShareLink');
+            linkEl.href = TELEGRAM_USERNAME
+                ? `https://t.me/${TELEGRAM_USERNAME}?text=${text}`
+                : `https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${text}`;
+        }
+
+        async function copyServiceRequest() {
+            syncServiceLink();
+            const text = buildServiceRequestText();
+            const ok = await copyToClipboard(text);
+            document.getElementById('srvStatus').textContent = ok ? ui[currentLang].copiedReq : ui[currentLang].copyFailed;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('kw_lang', lang);
+            document.documentElement.lang = lang;
+            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            const t = ui[lang];
+            document.getElementById('siteTitle').textContent = t.title;
+            document.getElementById('siteSubtitle').textContent = t.subtitle;
+            document.getElementById('themeBtn').textContent = document.body.classList.contains('dark') ? t.themeLight : t.themeDark;
+            document.getElementById('savedBtn').innerHTML = `${t.saved} (<span id="savedCount">${savedArticles.length}</span>)`;
+            document.getElementById('serviceNavBtn').textContent = t.serviceNav;
+            document.getElementById('nextFactBtn').textContent = t.nextFact;
+            document.getElementById('shareFactBtn').textContent = t.shareFact;
+            document.getElementById('searchInput').placeholder = t.placeholder;
+            document.getElementById('backResultsBtn').textContent = t.back;
+            document.getElementById('backArticleBtn').textContent = t.back;
+            document.getElementById('backSavedBtn').textContent = t.back;
+            document.getElementById('backServiceBtn').textContent = t.back;
+            document.getElementById('resultsTitle').textContent = t.resultsTitle;
+            document.getElementById('adLabel').textContent = t.adLabel;
+            document.getElementById('adSlot').textContent = t.adSlot;
+            document.getElementById('srvLabel').textContent = t.srvLabel;
+            document.getElementById('srvTitle').textContent = t.srvTitle;
+            document.getElementById('srvDesc').textContent = t.srvDesc;
+            document.getElementById('srvBtn').textContent = t.srvBtn;
+            document.getElementById('cryptoLabel').textContent = t.cryptoLabel;
+            document.getElementById('cryptoTitle').textContent = t.cryptoTitle;
+            document.getElementById('cryptoDesc').innerHTML = t.cryptoDesc;
+            document.getElementById('copyWalletBtn').textContent = t.copyBtn;
+            document.getElementById('linkAbout').textContent = t.linkAbout;
+            document.getElementById('linkPrivacy').textContent = t.linkPrivacy;
+            document.getElementById('linkDisclaimer').textContent = t.linkDisclaimer;
+            document.getElementById('footerText').textContent = t.footer;
+
+            renderFact();
+            renderFilters();
+            renderCategoriesGrid();
+            syncServiceLink();
+        }
+
+        if (localStorage.getItem('kw_theme') === 'dark') document.body.classList.add('dark');
+        hydrateWallets();
+        setLanguage(currentLang);
+        updateSavedCount();
+    </script>
+</body>
+</html>
