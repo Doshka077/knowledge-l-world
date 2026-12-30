@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Knowledge World - عالم المعرفة</title>
+    <title>Knowledge World - مصدرك الموثوق للمعلومات الدقيقة</title>
     <style>
         * {
             margin: 0;
@@ -15,428 +15,629 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            color: #333;
-        }
-
-        header {
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
             padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-        }
-
-        header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 1.1em;
-            opacity: 0.9;
-        }
-
-        .search-container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .search-box {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .search-box input {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 8px;
-            font-size: 1em;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        .search-box button {
-            padding: 15px 30px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .search-box button:hover {
-            background: #764ba2;
-        }
-
-        .lang-toggle {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .lang-toggle button {
-            padding: 10px 20px;
-            margin: 0 5px;
-            background: white;
-            border: 2px solid #667eea;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .lang-toggle button.active {
-            background: #667eea;
-            color: white;
+            direction: rtl;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
         }
 
-        .categories-grid {
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+
+        .globe-icon {
+            font-size: 2.8em;
+            animation: rotate 20s linear infinite;
+        }
+
+        .header-subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .language-toggle {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .search-container {
+            margin: 30px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-btn {
+            padding: 15px 30px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #667eea;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .categories {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
             margin-bottom: 40px;
         }
 
         .category-card {
             background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.6s ease-out;
         }
 
         .category-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
         }
 
-        .category-card h3 {
-            color: #667eea;
-            margin-bottom: 10px;
+        .category-icon {
+            font-size: 3em;
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-title {
             font-size: 1.5em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
         }
 
-        .category-card p {
+        .category-description {
             color: #666;
             font-size: 0.95em;
             line-height: 1.6;
         }
 
-        .articles-section {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        .content-section {
             display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.5s ease-out;
         }
 
-        .articles-section.active {
+        .content-section.active {
             display: block;
         }
 
-        .articles-section h2 {
+        .content-section h2 {
             color: #667eea;
             margin-bottom: 20px;
             font-size: 2em;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 10px;
         }
 
-        .article {
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .article:last-child {
-            border-bottom: none;
-        }
-
-        .article h4 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 1.3em;
-        }
-
-        .article p {
-            color: #666;
+        .content-section p {
+            color: #555;
             line-height: 1.8;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 1.05em;
         }
 
-        .article .source {
-            color: #667eea;
-            font-size: 0.9em;
+        .content-section ul {
+            list-style: none;
+            padding-right: 20px;
+        }
+
+        .content-section li {
+            color: #555;
+            margin: 10px 0;
+            padding-right: 20px;
+            border-right: 3px solid #667eea;
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #764ba2;
+            transform: translateX(5px);
+        }
+
+        .search-results {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .result-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: #f5f5f5;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover {
+            background: #e8e8ff;
+            transform: translateX(-5px);
+        }
+
+        .result-title {
             font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .result-text {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 1.2em;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         footer {
-            background: rgba(0, 0, 0, 0.8);
-            color: white;
             text-align: center;
+            color: white;
             padding: 20px;
             margin-top: 40px;
-        }
-
-        .ads-placeholder {
-            background: #f0f0f0;
-            border: 2px dashed #ccc;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            color: #999;
-            margin: 20px 0;
+            opacity: 0.9;
         }
 
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8em;
+            .header-title {
+                font-size: 2em;
             }
 
-            .categories-grid {
+            .categories {
                 grid-template-columns: 1fr;
             }
 
-            .search-box {
+            .search-container {
                 flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>🌍 Knowledge World</h1>
-        <p>عالم المعرفة - مصدرك الموثوق للمعلومات الدقيقة</p>
-    </header>
-
     <div class="container">
-        <div class="lang-toggle">
-            <button class="active" onclick="setLanguage('ar')">العربية</button>
-            <button onclick="setLanguage('en')">English</button>
+        <header>
+            <div class="header-title">
+                <span class="globe-icon">🌍</span>
+                <span>Knowledge World</span>
+            </div>
+            <p class="header-subtitle">مصدرك الموثوق للمعلومات الدقيقة</p>
+            <p class="header-subtitle">Your Trusted Source for Accurate Information</p>
+        </header>
+
+        <div class="language-toggle">
+            <button class="lang-btn active" onclick="setLanguage('ar')">العربية</button>
+            <button class="lang-btn" onclick="setLanguage('en')">English</button>
         </div>
 
         <div class="search-container">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="ابحث عن معلومات..." onkeyup="searchArticles()">
-                <button onclick="searchArticles()">بحث</button>
-            </div>
+            <input type="text" id="searchInput" class="search-box" placeholder="ابحث هنا... / Search here..." onkeyup="searchContent()">
+            <button class="search-btn" onclick="searchContent()">🔍</button>
         </div>
 
-        <div class="ads-placeholder">
-            <!-- إعلانات Google AdSense ستوضع هنا -->
-            <p>إعلانات</p>
-        </div>
-
-        <div class="categories-grid" id="categoriesGrid">
+        <div class="categories" id="categoriesContainer">
             <div class="category-card" onclick="showCategory('history')">
-                <h3>📚 التاريخ</h3>
-                <p>اكتشف الأحداث التاريخية المهمة والحضارات القديمة</p>
+                <div class="category-icon">📚</div>
+                <div class="category-content">
+                    <div class="category-title">التاريخ</div>
+                    <div class="category-description">اكتشف الأحداث التاريخية المهمة والحضارات القديمة</div>
+                </div>
             </div>
-            <div class="category-card" onclick="showCategory('technology')">
-                <h3>💻 التكنولوجيا</h3>
-                <p>آخر التطورات التكنولوجية والابتكارات</p>
-            </div>
+
             <div class="category-card" onclick="showCategory('medicine')">
-                <h3>⚕️ الطب</h3>
-                <p>معلومات طبية موثوقة وصحية</p>
+                <div class="category-icon">⚕️</div>
+                <div class="category-content">
+                    <div class="category-title">الطب</div>
+                    <div class="category-description">معلومات طبية موثوقة وحديثة عن الصحة والأمراض</div>
+                </div>
             </div>
+
+            <div class="category-card" onclick="showCategory('technology')">
+                <div class="category-icon">💻</div>
+                <div class="category-content">
+                    <div class="category-title">التكنولوجيا</div>
+                    <div class="category-description">آخر التطورات التكنولوجية والابتكارات</div>
+                </div>
+            </div>
+
             <div class="category-card" onclick="showCategory('geography')">
-                <h3>🗺️ الجغرافيا</h3>
-                <p>معلومات عن دول العالم والجغرافيا</p>
+                <div class="category-icon">🗺️</div>
+                <div class="category-content">
+                    <div class="category-title">الجغرافيا</div>
+                    <div class="category-description">معلومات جغرافية عن الدول والمناطق والمناخ</div>
+                </div>
             </div>
-            <div class="category-card" onclick="showCategory('science')">
-                <h3>🔬 العلوم</h3>
-                <p>اكتشافات علمية وحقائق مثيرة</p>
-            </div>
+
             <div class="category-card" onclick="showCategory('culture')">
-                <h3>🎭 الثقافة</h3>
-                <p>الفنون والثقافات حول العالم</p>
+                <div class="category-icon">🎭</div>
+                <div class="category-content">
+                    <div class="category-title">الثقافة</div>
+                    <div class="category-description">الفنون والعادات والتراث الثقافي</div>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="showCategory('science')">
+                <div class="category-icon">🔬</div>
+                <div class="category-content">
+                    <div class="category-title">العلوم</div>
+                    <div class="category-description">المعلومات العلمية والاكتشافات الحديثة</div>
+                </div>
             </div>
         </div>
 
-        <!-- قسم التاريخ -->
-        <div class="articles-section" id="history">
+        <!-- History Section -->
+        <div class="content-section" id="history">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
             <h2>📚 التاريخ</h2>
-            <div class="article">
-                <h4>الحضارة المصرية القديمة</h4>
-                <p>استمرت الحضارة المصرية القديمة لأكثر من 3000 سنة، وكانت من أعظم الحضارات في التاريخ. اشتهرت ببناء الأهرامات والمعابد الضخمة.</p>
-                <p class="source">📖 المصدر: موسوعة التاريخ العالمي</p>
-            </div>
-            <div class="article">
-                <h4>الثورة الفرنسية</h4>
-                <p>حدثت الثورة الفرنسية عام 1789 وأدت إلى تغييرات جذرية في أوروبا. غيرت مفاهيم الحرية والمساواة والعدالة.</p>
-                <p class="source">📖 المصدر: كتب التاريخ الأوروبي</p>
-            </div>
+            <p>التاريخ هو علم دراسة الأحداث الماضية والحضارات القديمة. يساعدنا على فهم كيفية تطور البشرية عبر الزمن.</p>
+            
+            <h3 style="color: #667eea; margin-top: 20px;">الحضارات القديمة:</h3>
+            <ul>
+                <li><strong>الحضارة المصرية القديمة:</strong> من أعظم الحضارات، اشتهرت ببناء الأهرامات والفنون العريقة</li>
+                <li><strong>الحضارة الرومانية:</strong> طورت القانون والهندسة المعمارية والإدارة الحكومية</li>
+                <li><strong>الحضارة الإسلامية:</strong> ساهمت بشكل كبير في العلوم والرياضيات والفلسفة</li>
+                <li><strong>الحضارة اليونانية:</strong> مهد الفلسفة والديمقراطية والعلوم</li>
+            </ul>
+
+            <p style="margin-top: 20px;">دراسة التاريخ تعطينا دروساً قيمة عن الأخطاء والإنجازات البشرية.</p>
         </div>
 
-        <!-- قسم التكنولوجيا -->
-        <div class="articles-section" id="technology">
-            <h2>💻 التكنولوجيا</h2>
-            <div class="article">
-                <h4>الذكاء الاصطناعي</h4>
-                <p>الذكاء الاصطناعي هو فرع من علوم الحاسوب يهدف إلى إنشاء آلات ذكية قادرة على التعلم والتفكير. يستخدم في تطبيقات عديدة مثل السيارات ذاتية القيادة.</p>
-                <p class="source">📖 المصدر: MIT Technology Review</p>
-            </div>
-            <div class="article">
-                <h4>الإنترنت 5G</h4>
-                <p>تقنية 5G توفر سرعات إنترنت أسرع بـ 100 مرة من 4G. ستغير طريقة اتصالنا والعمل والترفيه.</p>
-                <p class="source">📖 المصدر: IEEE Spectrum</p>
-            </div>
-        </div>
-
-        <!-- قسم الطب -->
-        <div class="articles-section" id="medicine">
+        <!-- Medicine Section -->
+        <div class="content-section" id="medicine">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
             <h2>⚕️ الطب</h2>
-            <div class="article">
-                <h4>فيروس كورونا</h4>
-                <p>فيروس كورونا المستجد (COVID-19) ظهر في أواخر 2019. تم تطوير لقاحات فعالة للوقاية منه في وقت قياسي.</p>
-                <p class="source">📖 المصدر: منظمة الصحة العالمية</p>
-            </div>
-            <div class="article">
-                <h4>الطب الحديث والجراحة</h4>
-                <p>شهد الطب تطورات هائلة في السنوات الأخيرة مع تطور تقنيات الجراحة بالمنظار والجراحة الروبوتية.</p>
-                <p class="source">📖 المصدر: مجلة الطب الحديث</p>
-            </div>
+            <p>الطب هو فن وعلم الشفاء والعناية بصحة الإنسان. يتطور باستمرار مع التقدم العلمي والتكنولوجي.</p>
+            
+            <h3 style="color: #667eea; margin-top: 20px;">فروع الطب:</h3>
+            <ul>
+                <li><strong>الجراحة:</strong> تعامل مع العمليات الجراحية والإصابات</li>
+                <li><strong>الطب الباطني:</strong> معالجة الأمراض الداخلية والمزمنة</li>
+                <li><strong>طب الأطفال:</strong> رعاية صحة الأطفال والرضع</li>
+                <li><strong>طب الأسنان:</strong> العناية بصحة الأسنان والفم</li>
+                <li><strong>الطب النفسي:</strong> معالجة الأمراض النفسية والعقلية</li>
+            </ul>
+
+            <p style="margin-top: 20px;">الطب الحديث يعتمد على البحث العلمي والتجارب السريرية لتطوير علاجات فعالة وآمنة.</p>
         </div>
 
-        <!-- قسم الجغرافيا -->
-        <div class="articles-section" id="geography">
+        <!-- Technology Section -->
+        <div class="content-section" id="technology">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
+            <h2>💻 التكنولوجيا</h2>
+            <p>التكنولوجيا هي تطبيق العلم والمعرفة لحل المشاكل وتحسين حياتنا اليومية.</p>
+            
+            <h3 style="color: #667eea; margin-top: 20px;">مجالات التكنولوجيا الحديثة:</h3>
+            <ul>
+                <li><strong>الذكاء الاصطناعي:</strong> محاكاة ذكاء الإنسان في الآلات والبرامج</li>
+                <li><strong>الإنترنت والويب:</strong> تقنيات الاتصال والمعلومات العالمية</li>
+                <li><strong>الهواتف الذكية:</strong> أجهزة محمولة قوية متعددة الوظائف</li>
+                <li><strong>الحوسبة السحابية:</strong> تخزين ومعالجة البيانات عبر الإنترنت</li>
+                <li><strong>الروبوتات:</strong> آلات ذكية تؤدي مهام معقدة</li>
+            </ul>
+
+            <p style="margin-top: 20px;">التكنولوجيا تغير طريقة عملنا وتواصلنا وتعليمنا بشكل جذري.</p>
+        </div>
+
+        <!-- Geography Section -->
+        <div class="content-section" id="geography">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
             <h2>🗺️ الجغرافيا</h2>
-            <div class="article">
-                <h4>جبل إفرست</h4>
-                <p>جبل إفرست هو أعلى جبل في العالم بارتفاع 8,849 متر. يقع في سلسلة جبال الهيمالايا بين نيبال والتبت.</p>
-                <p class="source">📖 المصدر: الجمعية الجغرافية الوطنية</p>
-            </div>
-            <div class="article">
-                <h4>الصحراء الكبرى</h4>
-                <p>الصحراء الكبرى هي أكبر صحراء حارة في العالم، تغطي مساحة 9 ملايين كيلومتر مربع في شمال أفريقيا.</p>
-                <p class="source">📖 المصدر: موسوعة الجغرافيا</p>
-            </div>
+            <p>الجغرافيا هي دراسة الأرض والمناطق الجغرافية والعلاقات بين السكان والبيئة.</p>
+            
+            <h3 style="color: #667eea; margin-top: 20px;">أنواع الجغرافيا:</h3>
+            <ul>
+                <li><strong>الجغرافيا الطبيعية:</strong> دراسة المناخ والجبال والأنهار والبحار</li>
+                <li><strong>الجغرافيا البشرية:</strong> دراسة السكان والثقافات والاقتصاد</li>
+                <li><strong>الجغرافيا السياسية:</strong> دراسة الحدود والدول والعلاقات الدولية</li>
+                <li><strong>جغرافيا المدن:</strong> دراسة التطور العمراني والمناطق الحضرية</li>
+            </ul>
+
+            <p style="margin-top: 20px;">فهم الجغرافيا يساعدنا على حماية بيئتنا وتطوير مجتمعاتنا بشكل مستدام.</p>
         </div>
 
-        <!-- قسم العلوم -->
-        <div class="articles-section" id="science">
-            <h2>🔬 العلوم</h2>
-            <div class="article">
-                <h4>نظرية النسبية</h4>
-                <p>نظرية النسبية من أعظم الاكتشافات العلمية، طورها ألبرت أينشتاين. تشرح العلاقة بين الزمان والمكان والجاذبية.</p>
-                <p class="source">📖 المصدر: مجلة Science</p>
-            </div>
-            <div class="article">
-                <h4>الثقب الأسود</h4>
-                <p>الثقب الأسود هو منطقة في الفضاء تتمتع بجاذبية قوية جداً بحيث لا يمكن لأي شيء حتى الضوء أن يهرب منها.</p>
-                <p class="source">📖 المصدر: NASA</p>
-            </div>
-        </div>
-
-        <!-- قسم الثقافة -->
-        <div class="articles-section" id="culture">
+        <!-- Culture Section -->
+        <div class="content-section" id="culture">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
             <h2>🎭 الثقافة</h2>
-            <div class="article">
-                <h4>الفن الإسلامي</h4>
-                <p>الفن الإسلامي يتميز بالزخارف الهندسية والنقوش الجميلة. يعكس القيم والمعتقدات الإسلامية عبر العصور.</p>
-                <p class="source">📖 المصدر: متحف الفن الإسلامي</p>
-            </div>
-            <div class="article">
-                <h4>الموسيقى الكلاسيكية</h4>
-                <p>الموسيقى الكلاسيكية تعتبر من أرقى أشكال التعبير الفني. ألف الموسيقاران الكبار مثل بيتهوفن وموتسارت أعمالاً خالدة.</p>
-                <p class="source">📖 المصدر: موسوعة الموسيقى العالمية</p>
-            </div>
+            <p>الثقافة هي مجموع المعارف والفنون والعادات والقيم التي تميز مجتمعاً معيناً.</p>
+            
+            <h3 style="color: #667eea; margin-top: 20px;">عناصر الثقافة:</h3>
+            <ul>
+                <li><strong>الفنون:</strong> الموسيقى والرقص والرسم والنحت والعمارة</li>
+                <li><strong>الأدب:</strong> الشعر والرواية والقصة والمسرح</li>
+                <li><strong>العادات والتقاليد:</strong> الطقوس والاحتفالات والمناسبات</li>
+                <li><strong>اللغة:</strong> وسيلة التواصل والتعبير الثقافي</li>
+                <li><strong>الطعام:</strong> الأطباق التقليدية والمأكولات المحلية</li>
+            </ul>
+
+            <p style="margin-top: 20px;">الثقافة تعكس هوية الشعوب وتساهم في الحفاظ على التراث الإنساني.</p>
         </div>
 
-        <div class="ads-placeholder" style="margin-top: 40px;">
-            <!-- إعلانات Google AdSense ستوضع هنا -->
-            <p>إعلانات</p>
+        <!-- Science Section -->
+        <div class="content-section" id="science">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
+            <h2>🔬 العلوم</h2>
+            <p>العلم هو المعرفة المنظمة المكتسبة من خلال الملاحظة والتجريب والتحليل.</p>
+            
+            <h3 style="color: #667eea; margin-top: 20px;">فروع العلوم:</h3>
+            <ul>
+                <li><strong>الفيزياء:</strong> دراسة المادة والطاقة والحركة والقوى</li>
+                <li><strong>الكيمياء:</strong> دراسة المواد وتفاعلاتها وخصائصها</li>
+                <li><strong>الأحياء:</strong> دراسة الكائنات الحية والعمليات الحيوية</li>
+                <li><strong>الجيولوجيا:</strong> دراسة الأرض والصخور والمعادن</li>
+                <li><strong>الفلك:</strong> دراسة الكواكب والنجوم والكون</li>
+            </ul>
+
+            <p style="margin-top: 20px;">العلم يساعدنا على فهم الكون وحل مشاكل الإنسانية وتحسين جودة الحياة.</p>
         </div>
+
+        <!-- Search Results Section -->
+        <div class="search-results" id="searchResults">
+            <button class="back-btn" onclick="backToCategories()">← العودة</button>
+            <h2>نتائج البحث</h2>
+            <div id="resultsContainer"></div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Knowledge World | جميع الحقوق محفوظة</p>
+            <p>Made with ❤️ for Knowledge Seekers</p>
+        </footer>
     </div>
 
-    <footer>
-        <p>&copy; 2024 Knowledge World - جميع الحقوق محفوظة</p>
-        <p>موقع متخصص في نشر المعلومات الموثوقة والدقيقة</p>
-    </footer>
-
     <script>
-        let currentLanguage = 'ar';
+        const content = {
+            history: {
+                title: 'التاريخ',
+                keywords: ['تاريخ', 'حضارة', 'مصر', 'رومان', 'إسلام', 'يونان', 'أحداث'],
+                text: 'التاريخ هو علم دراسة الأحداث الماضية والحضارات القديمة'
+            },
+            medicine: {
+                title: 'الطب',
+                keywords: ['طب', 'صحة', 'مرض', 'جراحة', 'علاج', 'دواء', 'طبيب'],
+                text: 'الطب هو فن وعلم الشفاء والعناية بصحة الإنسان'
+            },
+            technology: {
+                title: 'التكنولوجيا',
+                keywords: ['تكنولوجيا', 'حاسوب', 'ذكاء اصطناعي', 'برنامج', 'إنترنت', 'تطبيق'],
+                text: 'التكنولوجيا هي تطبيق العلم والمعرفة لحل المشاكل'
+            },
+            geography: {
+                title: 'الجغرافيا',
+                keywords: ['جغرافيا', 'خريطة', 'بلد', 'مدينة', 'مناخ', 'جبل', 'نهر'],
+                text: 'الجغرافيا هي دراسة الأرض والمناطق الجغرافية'
+            },
+            culture: {
+                title: 'الثقافة',
+                keywords: ['ثقافة', 'فن', 'تقليد', 'عادة', 'موسيقى', 'أدب', 'فنون'],
+                text: 'الثقافة هي مجموع المعارف والفنون والعادات'
+            },
+            science: {
+                title: 'العلوم',
+                keywords: ['علم', 'فيزياء', 'كيمياء', 'أحياء', 'تجربة', 'اكتشاف'],
+                text: 'العلم هو المعرفة المنظمة المكتسبة من الملاحظة والتجريب'
+            }
+        };
 
-        function setLanguage(lang) {
-            currentLanguage = lang;
-            document.documentElement.lang = lang;
-            document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        function showCategory(category) {
+            document.getElementById('categoriesContainer').style.display = 'none';
+            document.getElementById('searchResults').classList.remove('active');
             
-            // تحديث النصوص
-            updateLanguage();
-            
-            // تحديث الأزرار النشطة
-            document.querySelectorAll('.lang-toggle button').forEach(btn => {
-                btn.classList.remove('active');
+            Object.keys(content).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.classList.remove('active');
+                }
             });
-            event.target.classList.add('active');
-        }
-
-        function updateLanguage() {
-            if (currentLanguage === 'en') {
-                document.querySelector('header h1').textContent = '🌍 Knowledge World';
-                document.querySelector('header p').textContent = 'Your Trusted Source for Accurate Information';
-                document.getElementById('searchInput').placeholder = 'Search for information...';
+            
+            const element = document.getElementById(category);
+            if (element) {
+                element.classList.add('active');
             }
         }
 
-        function showCategory(categoryId) {
-            // إخفاء جميع الأقسام
-            document.querySelectorAll('.articles-section').forEach(section => {
-                section.classList.remove('active');
+        function backToCategories() {
+            document.getElementById('categoriesContainer').style.display = 'grid';
+            document.getElementById('searchResults').classList.remove('active');
+            
+            Object.keys(content).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.classList.remove('active');
+                }
             });
             
-            // إظهار القسم المختار
-            document.getElementById(categoryId).classList.add('active');
-            
-            // التمرير إلى الأعلى
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            document.getElementById('searchInput').value = '';
         }
 
-        function searchArticles() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        function searchContent() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
             
-            if (searchTerm === '') {
-                document.querySelectorAll('.articles-section').forEach(section => {
-                    section.classList.remove('active');
-                });
+            if (!query) {
+                backToCategories();
                 return;
             }
 
-            let found = false;
-            document.querySelectorAll('.articles-section').forEach(section => {
-                const articles = section.querySelectorAll('.article');
-                let sectionHasMatch = false;
-
-                articles.forEach(article => {
-                    const text = article.textContent.toLowerCase();
-                    if (text.includes(searchTerm)) {
-                        sectionHasMatch = true;
-                        found = true;
-                    }
-                });
-
-                if (sectionHasMatch) {
-                    section.classList.add('active');
+            document.getElementById('categoriesContainer').style.display = 'none';
+            Object.keys(content).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.classList.remove('active');
                 }
             });
 
-            if (!found) {
-                alert('لم يتم العثور على نتائج');
+            const results = [];
+            for (const [key, data] of Object.entries(content)) {
+                if (data.keywords.some(keyword => keyword.includes(query)) || 
+                    data.text.includes(query) || 
+                    data.title.includes(query)) {
+                    results.push({
+                        category: key,
+                        title: data.title,
+                        text: data.text
+                    });
+                }
             }
+
+            const resultsContainer = document.getElementById('resultsContainer');
+            if (results.length > 0) {
+                resultsContainer.innerHTML = results.map(result => `
+                    <div class="result-item" onclick="showCategory('${result.category}')">
+                        <div class="result-title">${result.title}</div>
+                        <div class="result-text">${result.text}</div>
+                    </div>
+                `).join('');
+            } else {
+                resultsContainer.innerHTML = '<div class="no-results">لم يتم العثور على نتائج 😞</div>';
+            }
+
+            document.getElementById('searchResults').classList.add('active');
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchContent();
+            }
+        });
+
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            console.log('اللغة المختارة:', lang);
         }
     </script>
 </body>
